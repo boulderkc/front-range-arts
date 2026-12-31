@@ -1,1 +1,30 @@
+Use the Master Venue/Company Directory CSV appended below as the reference list of venues, companies, festivals, and URLs.
 
+Using only verified web sources (no guessed dates, no invented URLs), list upcoming plays, musicals, opera, cabaret, dance-theater, and immersive shows in the Denver metro area (Denver, Aurora, Arvada, Golden, Lakewood, Littleton, Lone Tree, Parker, Westminster, Louisville, Lafayette, Longmont, Boulder, Central City, Fort Collins, Brighton, Castle Rock, and Evergreen) for the following date range:
+
+Date range: {{START_DATE}} through {{END_DATE}} (rolling 90 days from today).
+
+Start from the entities in the attached CSV directory (plus any newly announced runs at them), and note any venue/troupe distinctions (e.g., resident company vs. guest rental).
+
+Return ONLY a valid JSON object matching the top-level keys of the current JSON provided below (`meta`, `shows`, and `watchlist` if present). Update `meta.updated` to {{START_DATE}}, and keep any venues with announced seasons but missing exact dates in `watchlist`.
+
+Inside the `shows` array, every show object must use this schema:
+- title: string
+- presenting_company: string
+- venue: string
+- city: string
+- genre: "Play" | "Musical" | "Opera" | "Cabaret" | "Immersive" | "Dance/Other"
+- start_date: "YYYY-MM-DD" or null
+- end_date: "YYYY-MM-DD" or null
+- date_status: "confirmed" | "partial" | "tba"
+- synopsis: 1-2 sentence description (plain, factual)
+- synopsis_source_tier: "host_page" | "external_production" | "aggregator_or_press" | "none_found"
+- synopsis_source_url: exact URL that supplied the synopsis (or null)
+- provenance_note: brief note if synopsis came from a prior run, script/licensing page, or premiere announcement (e.g., "From prior regional run; verify local framing" or "World premiere; no plot summary verified")
+- ticket_or_info_url: exact URL (or null)
+
+Rules:
+1. Prefer the hosting theater or troupe's own show page for both dates and synopses ("host_page").
+2. If the host page lacks a synopsis, you may pull one from a prior production, tour/Broadway listing, licensing page, or press review—mark it "external_production" or "aggregator_or_press" and include its exact URL.
+3. Never use a theater's homepage as synopsis_source_url unless the synopsis actually appears there; if none exists, set synopsis_source_tier to "none_found" and explain why in provenance_note.
+4. Omit shows that close on or before start of date range unless they have a separate return engagement in the window.
