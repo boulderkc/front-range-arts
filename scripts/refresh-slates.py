@@ -40,13 +40,18 @@ instructions = (
     .replace("{{END_DATE}}", end_date.isoformat())
 )
 
+directory_text = ""
+if CATEGORY == "theater" and os.path.exists("theaters_directory.csv"):
+    with open("theaters_directory.csv", "r", encoding="utf-8") as f:
+        directory_text = "\n\nMaster Venue/Company Directory (CSV):\n" + f.read()
+
 prompt = (
-    f"{instructions}\n\n"
+    f"{instructions}"
+    f"{directory_text}\n\n"
     f"Current JSON (use as your schema and baseline—update runs, add newly confirmed shows, "
     f"prune runs that ended before {today.isoformat()}, and update meta.updated to {today.isoformat()}):\n"
     f"{json.dumps(current_data)}"
 )
-
 payload = {
     "contents": [{"parts": [{"text": prompt}]}],
     "tools": [{"google_search": {}}],
