@@ -1,4 +1,4 @@
-Use my Google Drive spreadsheet "Denver-Area Theaters" as the master reference list of venues, companies, festivals, and URLs. Treat it as read-only source data—do not modify, reorder, or append shows to that spreadsheet.
+Use spreadsheet "Denver-Area Theaters.csv" as the master reference list of venues, companies, festivals, and URLs. Treat it as read-only source data—do not modify, reorder, or append shows to that spreadsheet.
 
 Using only verified web sources (no guessed dates, no invented URLs), list upcoming plays, musicals, opera, cabaret, dance-theater, and immersive shows in the Denver metro area (Denver, Aurora, Arvada, Golden, Lakewood, Littleton, Lone Tree, Parker, Westminster, Louisville, Lafayette, Longmont, Boulder, Central City, Fort Collins, Brighton, Castle Rock, and Evergreen) for the following date range:
 
