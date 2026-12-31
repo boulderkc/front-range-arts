@@ -25,7 +25,7 @@ with open(path, "r", encoding="utf-8") as f:
     current_data = json.load(f)
 
 # Swap to your current AI Studio model ID; verify against your account/quota.
-model = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash").strip().strip("[]\"'")
+model = os.environ.get("GEMINI_MODEL", "gemini-helium").strip().strip("[]\"'")
 url = (
     f"https://generativelanguage.googleapis.com/v1beta/models/"
     f"{model}:generateContent?key={API_KEY.strip()}"
