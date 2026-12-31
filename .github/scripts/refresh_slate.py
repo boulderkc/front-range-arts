@@ -25,9 +25,14 @@ with open(path, "r", encoding="utf-8") as f:
     current_data = json.load(f)
 
 # Swap to your current AI Studio model ID; verify against your account/quota.
-model = os.environ.get("GEMINI_MODEL", "gemini-4-neon")
-url = f"[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/){model}:generateContent?key={API_KEY}"
+model = os.environ.get("GEMINI_MODEL", "gemini-4-neon").strip().strip("[]\"'")
+url = (
+    f"https://generativelanguage.googleapis.com/v1beta/models/"
+    f"{model}:generateContent?key={API_KEY.strip()}"
+).strip()
 
+if not url.startswith("https://"):
+    raise ValueError(f"Invalid Gemini API URL scheme: {url!r}")
 today = date.today()
 end_date = today + timedelta(days=90)
 
