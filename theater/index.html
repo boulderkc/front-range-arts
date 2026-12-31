@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Front Range &amp; Denver-Area Theater Meetup Slate (Dec 27, 2026 – Mar 27, 2027)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: '#f7f5f0',
+            surface: '#ffffff',
+            ink: '#18181b',
+            muted: '#52525b',
+            line: '#e4e0d8',
+            accent: '#1e3a5f',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f7f5f0;
+      color: #18181b;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .provenance-tooltip {
+      position: relative;
+    }
+
+    .provenance-tooltip[data-note]:hover::after,
+    .provenance-tooltip[data-note]:focus-within::after {
+      content: attr(data-note);
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 8px);
+      z-index: 40;
+      width: min(310px, 80vw);
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #18181b;
+      color: #f7f5f0;
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 400;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.22);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-paper text-ink font-sans">
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <header class="border-b border-line pb-6">
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div class="space-y-2">
+          <p id="window-label" class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+            Dec 27, 2026 – Mar 27, 2027 · Front Range Slate
+          </p>
+          <h1 id="page-title" class="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            Denver-Area &amp; Front Range Theater Meetup Slate
+          </h1>
+          <p class="max-w-3xl text-sm leading-relaxed text-muted">
+            Separate app shell loading from <code class="rounded bg-paper px-1.5 py-0.5 text-xs text-ink">shows_data.json</code> (with a local file picker fallback if opened directly via <code class="rounded bg-paper px-1.5 py-0.5 text-xs text-ink">file://</code>). Your master <span class="font-medium text-ink">"Denver-Area Theaters"</span> Google Sheet remains untouched.
+          </p>
+        </div>
+
+        <!-- Header Stats -->
+        <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-5 lg:flex lg:flex-wrap lg:items-center">
+          <div class="rounded-xl border border-line bg-surface px-3.5 py-2.5 shadow-sm">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-muted">Total Shows</div>
+            <div id="total-count" class="text-xl font-semibold tabular-nums text-ink">0</div>
+          </div>
+          <div class="rounded-xl border border-line bg-surface px-3.5 py-2.5 shadow-sm">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-muted">Confirmed</div>
+            <div id="confirmed-count" class="text-xl font-semibold tabular-nums text-emerald-700">0</div>
+          </div>
+          <div class="rounded-xl border border-line bg-surface px-3.5 py-2.5 shadow-sm">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-muted">Partial / TBA</div>
+            <div id="partial-tba-count" class="text-xl font-semibold tabular-nums text-amber-700">0</div>
+          </div>
+          <div class="rounded-xl border border-line bg-surface px-3.5 py-2.5 shadow-sm">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-muted">Regions</div>
+            <div id="regions-count" class="text-xl font-semibold tabular-nums text-ink">0</div>
+          </div>
+          <div class="rounded-xl border border-line bg-surface px-3.5 py-2.5 shadow-sm">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-muted">Shortlisted</div>
+            <div id="shortlisted-count" class="text-xl font-semibold tabular-nums text-accent">0</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Local File Fallback Banner (shown only if fetch('shows_data.json') is blocked, e.g. file://) -->
+    <div
+      id="data-load-banner"
+      class="mt-6 hidden rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 shadow-sm sm:p-5"
+    >
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="font-semibold">Load <code class="rounded bg-amber-100 px-1.5 py-0.5 text-xs">shows_data.json</code></p>
+          <p id="data-load-message" class="mt-0.5 text-xs text-amber-900">
+            Your browser blocked automatic loading of the adjacent JSON file (common when opening an HTML file directly from disk via <code>file://</code>). Select <code>shows_data.json</code> below to load your slate.
+          </p>
+        </div>
+        <div class="flex shrink-0 items-center gap-2">
+          <label
+            for="json-file-input"
+            class="cursor-pointer rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-slate-800"
+          >
+            Choose shows_data.json
+          </label>
+          <input id="json-file-input" type="file" accept=".json,application/json" class="hidden" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters & Shortlist Bar -->
+    <section aria-label="Filters and shortlist actions" class="mt-6 space-y-4">
+      <div class="rounded-2xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+        <!-- Quick Region Pills -->
+        <div class="mb-4 flex flex-wrap items-center gap-1.5" role="group" aria-label="Quick region filters">
+          <span class="mr-1 text-xs font-semibold uppercase tracking-wider text-muted">Regions:</span>
+          <div id="region-pills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
+          <!-- Region / City -->
+          <div>
+            <label for="filter-region" class="mb-1 block text-xs font-medium text-muted">Region / City</label>
+            <select
+              id="filter-region"
+              class="w-full rounded-xl border border-line bg-paper px-3 py-2.5 text-sm text-ink focus:border-accent focus:bg-surface focus:outline-none"
+            >
+              <option value="ALL">All Regions</option>
+            </select>
+          </div>
+
+          <!-- Month / Window -->
+          <div>
+            <label for="filter-month" class="mb-1 block text-xs font-medium text-muted">Month / Window</label>
+            <select
+              id="filter-month"
+              class="w-full rounded-xl border border-line bg-paper px-3 py-2.5 text-sm text-ink focus:border-accent focus:bg-surface focus:outline-none"
+            >
+              <option value="ALL">All (Dec–Mar)</option>
+              <option value="2026-12">Dec 2026</option>
+              <option value="2027-01">Jan 2027</option>
+              <option value="2027-02">Feb 2027</option>
+              <option value="2027-03">Mar 2027</option>
+              <option value="TBA">TBA / Unscheduled</option>
+            </select>
+          </div>
+
+          <!-- Genre -->
+          <div>
+            <label for="filter-genre" class="mb-1 block text-xs font-medium text-muted">Genre</label>
+            <select
+              id="filter-genre"
+              class="w-full rounded-xl border border-line bg-paper px-3 py-2.5 text-sm text-ink focus:border-accent focus:bg-surface focus:outline-none"
+            >
+              <option value="ALL">All Genres</option>
+              <option value="Play">Play</option>
+              <option value="Musical">Musical</option>
+              <option value="Opera">Opera</option>
+              <option value="Cabaret">Cabaret</option>
+              <option value="Dance/Other">Dance/Other</option>
+              <option value="Story/Improv">Story/Improv</option>
+              <option value="Immersive">Immersive</option>
+            </select>
+          </div>
+
+          <!-- Date Status -->
+          <div>
+            <label for="filter-status" class="mb-1 block text-xs font-medium text-muted">Date Status</label>
+            <select
+              id="filter-status"
+              class="w-full rounded-xl border border-line bg-paper px-3 py-2.5 text-sm text-ink focus:border-accent focus:bg-surface focus:outline-none"
+            >
+              <option value="ALL">All Statuses</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="partial">Partial</option>
+              <option value="partial_or_tba">Partial / TBA</option>
+              <option value="tba">TBA</option>
+            </select>
+          </div>
+
+          <!-- Source Tier -->
+          <div>
+            <label for="filter-source" class="mb-1 block text-xs font-medium text-muted">Source Tier</label>
+            <select
+              id="filter-source"
+              class="w-full rounded-xl border border-line bg-paper px-3 py-2.5 text-sm text-ink focus:border-accent focus:bg-surface focus:outline-none"
+            >
+              <option value="ALL">All Sources</option>
+              <option value="host_page">Host page</option>
+              <option value="external_production">External production</option>
+              <option value="aggregator_or_press">Aggregator / press</option>
+              <option value="none_found">None found (TBA)</option>
+            </select>
+          </div>
+
+          <!-- Search -->
+          <div>
+            <label for="filter-search" class="mb-1 block text-xs font-medium text-muted">Search</label>
+            <input
+              id="filter-search"
+              type="search"
+              placeholder="Title, venue, synopsis..."
+              class="w-full rounded-xl border border-line bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-zinc-400 focus:border-accent focus:bg-surface focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- Secondary Row -->
+        <div class="mt-4 flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              id="toggle-shortlist-only"
+              type="button"
+              aria-pressed="false"
+              class="inline-flex items-center gap-2 rounded-xl border border-line bg-paper px-3.5 py-2 text-sm font-medium text-ink transition hover:border-zinc-400"
+            >
+              <span id="shortlist-toggle-dot" class="h-2 w-2 rounded-full bg-zinc-400"></span>
+              Shortlisted only
+            </button>
+            <span class="text-xs text-muted">
+              Showing <strong id="matching-count" class="tabular-nums text-ink">0</strong> matches
+            </span>
+            <button
+              id="reset-filters"
+              type="button"
+              class="rounded-xl px-3 py-2 text-sm font-medium text-muted transition hover:bg-paper hover:text-ink"
+            >
+              Reset filters
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label
+              for="json-swap-input"
+              class="inline-flex cursor-pointer items-center justify-center rounded-xl border border-line bg-paper px-3.5 py-2 text-sm font-medium text-ink transition hover:border-zinc-400"
+              title="Swap in an updated shows_data.json file without editing this HTML"
+            >
+              Load JSON
+            </label>
+            <input id="json-swap-input" type="file" accept=".json,application/json" class="hidden" />
+            <button
+              id="copy-shortlist-btn"
+              type="button"
+              class="inline-flex items-center justify-center rounded-xl bg-accent px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Copy Shortlist
+            </button>
+            <button
+              id="download-json-btn"
+              type="button"
+              class="inline-flex items-center justify-center rounded-xl border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition hover:bg-paper"
+            >
+              Download JSON
+            </button>
+            <button
+              id="clear-shortlist-btn"
+              type="button"
+              class="inline-flex items-center justify-center rounded-xl border border-red-200 bg-red-50/60 px-3.5 py-2 text-sm font-medium text-red-700 transition hover:bg-red-100/70 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Clear Shortlist
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cards -->
+    <main class="mt-6 space-y-10">
+      <section aria-label="In-window and scheduled productions">
+        <div id="shows-grid" class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"></div>
+        <div
+          id="empty-state"
+          class="hidden rounded-2xl border border-dashed border-line bg-surface px-6 py-14 text-center"
+        >
+          <p class="font-serif text-xl text-ink">No shows match your current filters.</p>
+          <p class="mt-1 text-sm text-muted">Try resetting filters or switching back to All Regions.</p>
+        </div>
+      </section>
+
+      <!-- Season / Off-Window & Pending Box-Office Watchlist -->
+      <section
+        aria-label="Season / Off-Window Note & Pending Direct Box-Office Check"
+        class="rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-6"
+      >
+        <div class="flex flex-col gap-2 border-b border-line pb-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+              Season / Off-Window Note &amp; Pending Direct Box-Office Check
+            </p>
+            <h2 class="font-serif text-2xl font-semibold text-ink">
+              Out-of-Window Festivals &amp; Watchlist Venues
+            </h2>
+          </div>
+          <p class="text-xs text-muted">
+            No verified performances inside Dec 27, 2026 – Mar 27, 2027 in this pass.
+          </p>
+        </div>
+        <div id="watchlist-grid" class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-3 rounded-xl bg-ink px-4 py-3 text-sm font-medium text-paper opacity-0 shadow-lg transition duration-200"
+  ></div>
+
+  <script>
+    const STORAGE_KEY = 'front_range_theater_meetup_shortlist_v3';
+
+    let SHOWS_DATA = [];
+    let WATCHLIST_VENUES = [];
+
+    const state = {
+      region: 'ALL',
+      month: 'ALL',
+      genre: 'ALL',
+      status: 'ALL',
+      source: 'ALL',
+      search: '',
+      shortlistedOnly: false,
+      shortlist: new Set(),
+      expandedNotes: new Set(),
+    };
+
+    const els = {
+      windowLabel: document.getElementById('window-label'),
+      pageTitle: document.getElementById('page-title'),
+      dataLoadBanner: document.getElementById('data-load-banner'),
+      dataLoadMessage: document.getElementById('data-load-message'),
+      jsonFileInput: document.getElementById('json-file-input'),
+      jsonSwapInput: document.getElementById('json-swap-input'),
+      totalCount: document.getElementById('total-count'),
+      confirmedCount: document.getElementById('confirmed-count'),
+      partialTbaCount: document.getElementById('partial-tba-count'),
+      regionsCount: document.getElementById('regions-count'),
+      shortlistedCount: document.getElementById('shortlisted-count'),
+      matchingCount: document.getElementById('matching-count'),
+      regionPills: document.getElementById('region-pills'),
+      filterRegion: document.getElementById('filter-region'),
+      filterMonth: document.getElementById('filter-month'),
+      filterGenre: document.getElementById('filter-genre'),
+      filterStatus: document.getElementById('filter-status'),
+      filterSource: document.getElementById('filter-source'),
+      filterSearch: document.getElementById('filter-search'),
+      toggleShortlistOnly: document.getElementById('toggle-shortlist-only'),
+      shortlistToggleDot: document.getElementById('shortlist-toggle-dot'),
+      resetFilters: document.getElementById('reset-filters'),
+      copyShortlistBtn: document.getElementById('copy-shortlist-btn'),
+      downloadJsonBtn: document.getElementById('download-json-btn'),
+      clearShortlistBtn: document.getElementById('clear-shortlist-btn'),
+      showsGrid: document.getElementById('shows-grid'),
+      emptyState: document.getElementById('empty-state'),
+      watchlistGrid: document.getElementById('watchlist-grid'),
+      toast: document.getElementById('toast'),
+    };
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getShowKey(show) {
+      return `${show.title}__${show.venue}__${show.start_date || 'tba'}`;
+    }
+
+    function getSourceLabel(tier) {
+      const labels = {
+        host_page: 'Host page',
+        external_production: 'External production',
+        aggregator_or_press: 'Aggregator / press',
+        none_found: 'None found (TBA)',
+      };
+      return labels[tier] || 'Source unverified';
+    }
+
+    function loadShortlist() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) state.shortlist = new Set(parsed);
+      } catch (_) {}
+    }
+
+    function saveShortlist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.shortlist]));
+      } catch (_) {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      if (!els.toast) return;
+      els.toast.textContent = msg;
+      els.toast.classList.remove('opacity-0', 'translate-y-3');
+      els.toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        els.toast.classList.remove('opacity-100', 'translate-y-0');
+        els.toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2400);
+    }
+
+    function applyDataset(payload, sourceLabel) {
+      if (Array.isArray(payload)) {
+        SHOWS_DATA = payload;
+        WATCHLIST_VENUES = [];
+      } else if (payload && typeof payload === 'object') {
+        SHOWS_DATA = Array.isArray(payload.shows) ? payload.shows : [];
+        WATCHLIST_VENUES = Array.isArray(payload.watchlist) ? payload.watchlist : [];
+        if (payload.meta) {
+          if (payload.meta.title) els.pageTitle.textContent = payload.meta.title;
+          if (payload.meta.window) els.windowLabel.textContent = `${payload.meta.window} · Front Range Slate`;
+        }
+      }
+      els.dataLoadBanner.classList.add('hidden');
+      render();
+      if (sourceLabel) {
+        showToast(`Loaded ${SHOWS_DATA.length} shows from ${sourceLabel}.`);
+      }
+    }
+
+    function handleFileUpload(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          applyDataset(parsed, file.name);
+        } catch (err) {
+          els.dataLoadBanner.classList.remove('hidden');
+          els.dataLoadMessage.textContent = `Could not parse ${file.name} as valid JSON.`;
+          showToast('Invalid JSON file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function loadInitialData() {
+      try {
+        const res = await fetch('./shows_data.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const payload = await res.json();
+        applyDataset(payload, null);
+      } catch (_) {
+        els.dataLoadBanner.classList.remove('hidden');
+        render();
+      }
+    }
+
+    function formatDateRange(start, end, status) {
+      if (!start && !end) return 'Dates TBA — verify with venue';
+      if (start && end && start === end) return start;
+      if (start && end) return `${start} → ${end}`;
+      if (start && status === 'partial') return `Opens ${start} (verify close)`;
+      return start || 'TBA';
+    }
+
+    function populateRegions() {
+      const preferredOrder = [
+        'Denver', 'Arvada', 'Aurora', 'Golden', 'Lakewood', 'Littleton',
+        'Lone Tree', 'Louisville', 'Longmont', 'Boulder', 'Central City',
+        'Fort Collins', 'Brighton', 'Castle Rock',
+      ];
+      const allCities = [
+        ...SHOWS_DATA.map((s) => s.city),
+        ...WATCHLIST_VENUES.map((w) => w.city),
+      ].filter(Boolean);
+      const present = [...new Set(allCities)];
+      const ordered = [
+        ...preferredOrder.filter((r) => present.includes(r)),
+        ...present.filter((r) => !preferredOrder.includes(r)).sort((a, b) => a.localeCompare(b)),
+      ];
+
+      els.regionsCount.textContent = String(ordered.length);
+      const currentRegion = els.filterRegion.value || state.region;
+      els.filterRegion.innerHTML =
+        '<option value="ALL">All Regions</option>' +
+        ordered.map((r) => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+      els.filterRegion.value = ordered.includes(currentRegion) ? currentRegion : 'ALL';
+
+      const pillItems = ['ALL', ...ordered];
+      els.regionPills.innerHTML = pillItems
+        .map((r) => {
+          const active = state.region === r;
+          const label = r === 'ALL' ? 'All Regions' : r;
+          return `
+            <button
+              type="button"
+              data-region="${escapeHtml(r)}"
+              class="region-pill rounded-full px-3 py-1 text-xs font-medium transition ${
+                active
+                  ? 'bg-accent text-white shadow-sm'
+                  : 'border border-line bg-paper text-zinc-700 hover:border-zinc-400 hover:text-ink'
+              }"
+            >
+              ${escapeHtml(label)}
+            </button>
+          `;
+        })
+        .join('');
+
+      els.regionPills.querySelectorAll('.region-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.region = btn.getAttribute('data-region') || 'ALL';
+          els.filterRegion.value = state.region;
+          render();
+        });
+      });
+    }
+
+    function matchesMonth(show, monthFilter) {
+      if (monthFilter === 'ALL') return true;
+      if (monthFilter === 'TBA') return !show.start_date && !show.end_date;
+      const start = show.start_date || '9999-12-31';
+      const end = show.end_date || start;
+      const [yearStr, monthStr] = monthFilter.split('-');
+      const year = Number(yearStr);
+      const month = Number(monthStr);
+      const monthStart = `${yearStr}-${monthStr}-01`;
+      const lastDay = new Date(year, month, 0).getDate();
+      const monthEnd = `${yearStr}-${monthStr}-${String(lastDay).padStart(2, '0')}`;
+      return start <= monthEnd && end >= monthStart;
+    }
+
+    function getFilteredShows() {
+      const q = state.search.trim().toLowerCase();
+
+      return SHOWS_DATA.filter((show) => {
+        const key = getShowKey(show);
+        if (state.region !== 'ALL' && show.city !== state.region) return false;
+        if (!matchesMonth(show, state.month)) return false;
+        if (state.genre !== 'ALL' && show.genre !== state.genre) return false;
+        if (state.status !== 'ALL') {
+          if (state.status === 'partial_or_tba') {
+            if (show.date_status === 'confirmed') return false;
+          } else if (show.date_status !== state.status) {
+            return false;
+          }
+        }
+        if (state.source !== 'ALL' && show.synopsis_source_tier !== state.source) return false;
+        if (state.shortlistedOnly && !state.shortlist.has(key)) return false;
+        if (!q) return true;
+        return [
+          show.title, show.presenting_company, show.venue, show.city,
+          show.genre, show.synopsis, show.provenance_note,
+        ]
+          .join(' ')
+          .toLowerCase()
+          .includes(q);
+      });
+    }
+
+    function renderWatchlist() {
+      const q = state.search.trim().toLowerCase();
+      if (!els.watchlistGrid) return;
+
+      const items = WATCHLIST_VENUES.filter((item) => {
+        if (state.region !== 'ALL' && item.city !== state.region) return false;
+        if (!q) return true;
+        return [item.title, item.presenting_company, item.venue, item.city, item.window_note, item.provenance_note]
+          .join(' ')
+          .toLowerCase()
+          .includes(q);
+      });
+
+      if (items.length === 0) {
+        els.watchlistGrid.innerHTML =
+          '<p class="col-span-full text-sm text-muted">No off-window or pending venues match the selected region/search.</p>';
+        return;
+      }
+
+      els.watchlistGrid.innerHTML = items
+        .map(
+          (item) => `
+            <article class="flex flex-col justify-between rounded-xl border border-line bg-paper p-4">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-ink">${escapeHtml(item.city)}</span>
+                  <span class="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-900 ring-1 ring-inset ring-amber-600/25">
+                    ${escapeHtml(item.status_label)}
+                  </span>
+                </div>
+                <h3 class="mt-2 font-serif text-lg font-semibold text-ink">${escapeHtml(item.title)}</h3>
+                <p class="text-xs font-medium text-zinc-700">${escapeHtml(item.presenting_company)} · ${escapeHtml(item.venue)}</p>
+                <p class="mt-2 text-xs font-medium text-ink">${escapeHtml(item.window_note)}</p>
+                <p class="mt-1.5 text-xs leading-relaxed text-muted">${escapeHtml(item.provenance_note)}</p>
+              </div>
+              <div class="mt-3 pt-2 border-t border-line">
+                ${
+                  item.url
+                    ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">Official Page ↗</a>`
+                    : '<span class="text-xs text-muted">Pending direct box-office URL</span>'
+                }
+              </div>
+            </article>
+          `
+        )
+        .join('');
+    }
+
+    function render() {
+      populateRegions();
+      renderWatchlist();
+
+      const filtered = getFilteredShows();
+      const confirmedTotal = SHOWS_DATA.filter((s) => s.date_status === 'confirmed').length;
+      const partialTbaTotal = SHOWS_DATA.length - confirmedTotal;
+
+      els.totalCount.textContent = String(SHOWS_DATA.length);
+      els.confirmedCount.textContent = String(confirmedTotal);
+      els.partialTbaCount.textContent = String(partialTbaTotal);
+      els.matchingCount.textContent = String(filtered.length);
+      els.shortlistedCount.textContent = String(state.shortlist.size);
+
+      els.copyShortlistBtn.disabled = state.shortlist.size === 0;
+      els.clearShortlistBtn.disabled = state.shortlist.size === 0;
+
+      els.toggleShortlistOnly.setAttribute('aria-pressed', String(state.shortlistedOnly));
+      if (state.shortlistedOnly) {
+        els.toggleShortlistOnly.className =
+          'inline-flex items-center gap-2 rounded-xl border border-accent bg-accent px-3.5 py-2 text-sm font-medium text-white transition';
+        els.shortlistToggleDot.className = 'h-2 w-2 rounded-full bg-amber-300';
+      } else {
+        els.toggleShortlistOnly.className =
+          'inline-flex items-center gap-2 rounded-xl border border-line bg-paper px-3.5 py-2 text-sm font-medium text-ink transition hover:border-zinc-400';
+        els.shortlistToggleDot.className = 'h-2 w-2 rounded-full bg-zinc-400';
+      }
+
+      if (filtered.length === 0) {
+        els.showsGrid.innerHTML = '';
+        els.emptyState.classList.remove('hidden');
+        return;
+      }
+
+      els.emptyState.classList.add('hidden');
+
+      els.showsGrid.innerHTML = filtered
+        .map((show) => {
+          const key = getShowKey(show);
+          const isChecked = state.shortlist.has(key);
+          const isExpanded = state.expandedNotes.has(key);
+
+          let statusBadge = '';
+          if (show.date_status === 'confirmed') {
+            statusBadge =
+              '<span class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800 ring-1 ring-inset ring-emerald-600/20">Confirmed</span>';
+          } else if (show.date_status === 'partial') {
+            statusBadge =
+              '<span class="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-900 ring-1 ring-inset ring-amber-600/25">Partial</span>';
+          } else {
+            statusBadge =
+              '<span class="inline-flex items-center rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700 ring-1 ring-inset ring-zinc-500/20">TBA</span>';
+          }
+
+          let sourceBadgeClass = 'bg-stone-100 text-stone-700 ring-stone-500/20';
+          if (show.synopsis_source_tier === 'host_page') {
+            sourceBadgeClass = 'bg-sky-50 text-sky-900 ring-sky-700/20';
+          } else if (show.synopsis_source_tier === 'external_production') {
+            sourceBadgeClass = 'bg-violet-50 text-violet-900 ring-violet-700/20';
+          } else if (show.synopsis_source_tier === 'none_found') {
+            sourceBadgeClass = 'bg-zinc-100 text-zinc-600 ring-zinc-400/30';
+          }
+
+          const sourceLabel = getSourceLabel(show.synopsis_source_tier);
+          const dateText = formatDateRange(show.start_date, show.end_date, show.date_status);
+
+          return `
+            <article class="flex flex-col justify-between rounded-2xl border ${
+              isChecked ? 'border-accent/60 ring-1 ring-accent/20' : 'border-line'
+            } bg-surface p-5 shadow-sm transition hover:border-zinc-300">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <label class="group flex cursor-pointer items-center gap-2.5 select-none">
+                    <input
+                      type="checkbox"
+                      class="shortlist-checkbox h-4 w-4 rounded border-zinc-300 text-accent focus:ring-accent"
+                      data-key="${escapeHtml(key)}"
+                      ${isChecked ? 'checked' : ''}
+                    />
+                    <span class="text-xs font-medium text-muted group-hover:text-ink">
+                      ${isChecked ? 'Shortlisted' : 'Shortlist'}
+                    </span>
+                  </label>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="inline-flex items-center rounded-full bg-paper px-2.5 py-0.5 text-xs font-medium text-ink ring-1 ring-inset ring-line">
+                      ${escapeHtml(show.genre)}
+                    </span>
+                    ${statusBadge}
+                  </div>
+                </div>
+
+                <h2 class="mt-3 font-serif text-xl font-semibold leading-snug text-ink">
+                  ${escapeHtml(show.title)}
+                </h2>
+                <p class="mt-1 text-sm font-medium text-zinc-700">
+                  ${escapeHtml(show.presenting_company)}
+                </p>
+                <p class="text-xs text-muted">
+                  ${escapeHtml(show.venue)} · <span class="font-semibold text-zinc-800">${escapeHtml(show.city)}</span>
+                </p>
+
+                <div class="mt-3 inline-flex items-center rounded-lg bg-paper px-2.5 py-1 text-xs font-medium text-ink">
+                  ${escapeHtml(dateText)}
+                </div>
+
+                <p class="mt-3.5 text-sm leading-relaxed text-zinc-700">
+                  ${escapeHtml(show.synopsis)}
+                </p>
+              </div>
+
+              <div class="mt-5 space-y-2.5 border-t border-line pt-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2 provenance-tooltip" data-note="${escapeHtml(show.provenance_note || '')}" tabindex="0">
+                    <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${sourceBadgeClass}">
+                      ${escapeHtml(sourceLabel)}
+                    </span>
+                    ${
+                      show.synopsis_source_url
+                        ? `<a href="${escapeHtml(show.synopsis_source_url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">Source</a>`
+                        : ''
+                    }
+                  </div>
+
+                  ${
+                    show.provenance_note
+                      ? `<button type="button" data-note-key="${escapeHtml(key)}" class="toggle-note-btn text-xs font-medium text-muted hover:text-ink">${isExpanded ? 'Hide note' : 'Note'}</button>`
+                      : ''
+                  }
+                </div>
+
+                ${
+                  isExpanded && show.provenance_note
+                    ? `<p class="rounded-lg bg-paper px-3 py-2 text-xs leading-relaxed text-muted">${escapeHtml(show.provenance_note)}</p>`
+                    : ''
+                }
+
+                <div class="flex items-center justify-between pt-1">
+                  ${
+                    show.ticket_or_info_url
+                      ? `<a href="${escapeHtml(show.ticket_or_info_url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl border border-line bg-paper px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-accent hover:text-accent">Ticket / Info <span aria-hidden="true">↗</span></a>`
+                      : '<span class="text-xs text-muted">No URL listed</span>'
+                  }
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      els.showsGrid.querySelectorAll('.shortlist-checkbox').forEach((checkbox) => {
+        checkbox.addEventListener('change', (e) => {
+          const key = e.target.getAttribute('data-key');
+          if (!key) return;
+          if (e.target.checked) {
+            state.shortlist.add(key);
+          } else {
+            state.shortlist.delete(key);
+          }
+          saveShortlist();
+          render();
+        });
+      });
+
+      els.showsGrid.querySelectorAll('.toggle-note-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-note-key');
+          if (!key) return;
+          if (state.expandedNotes.has(key)) {
+            state.expandedNotes.delete(key);
+          } else {
+            state.expandedNotes.add(key);
+          }
+          render();
+        });
+      });
+    }
+
+    function copyShortlistToClipboard() {
+      const picks = SHOWS_DATA.filter((s) => state.shortlist.has(getShowKey(s)));
+      if (picks.length === 0) {
+        showToast('No shows in shortlist to copy.');
+        return;
+      }
+
+      const lines = [
+        'Front Range & Denver-Area Theater Meetup Slate — Shortlist (Dec 27, 2026 – Mar 27, 2027)',
+        '',
+        ...picks.map((s, idx) => {
+          const dates = formatDateRange(s.start_date, s.end_date, s.date_status);
+          const sourceLabel = getSourceLabel(s.synopsis_source_tier);
+          const link = s.ticket_or_info_url || s.synopsis_source_url || '';
+          const note = s.provenance_note ? ` (${s.provenance_note})` : '';
+          return `${idx + 1}. ${s.title} [${s.genre}] (${s.presenting_company} — ${s.venue}, ${s.city})
+   Dates: ${dates} (${s.date_status}) | Source: ${sourceLabel}${
+            s.synopsis_source_url ? ` (${s.synopsis_source_url})` : ''
+          }${note}
+   ${s.synopsis}${link ? `
+   Tickets/Info: ${link}` : ''}`;
+        }),
+      ];
+
+      const text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => showToast(`Copied ${picks.length} shortlisted show${picks.length === 1 ? '' : 's'}.`))
+          .catch(() => showToast('Unable to copy in this browser context.'));
+      }
+    }
+
+    function downloadJson() {
+      const shortlistedItems = SHOWS_DATA.filter((s) => state.shortlist.has(getShowKey(s)));
+      const exportItems = shortlistedItems.length > 0 ? shortlistedItems : getFilteredShows();
+      const scopeLabel = shortlistedItems.length > 0 ? 'shortlist' : 'front-range-slate';
+
+      const blob = new Blob([JSON.stringify(exportItems, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${scopeLabel}-2026-12-27-to-2027-03-27.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast(`Downloaded ${exportItems.length} item${exportItems.length === 1 ? '' : 's'}.`);
+    }
+
+    function bindEvents() {
+      els.jsonFileInput.addEventListener('change', (e) => handleFileUpload(e.target.files?.[0]));
+      els.jsonSwapInput.addEventListener('change', (e) => handleFileUpload(e.target.files?.[0]));
+
+      els.filterRegion.addEventListener('change', (e) => {
+        state.region = e.target.value;
+        render();
+      });
+      els.filterMonth.addEventListener('change', (e) => {
+        state.month = e.target.value;
+        render();
+      });
+      els.filterGenre.addEventListener('change', (e) => {
+        state.genre = e.target.value;
+        render();
+      });
+      els.filterStatus.addEventListener('change', (e) => {
+        state.status = e.target.value;
+        render();
+      });
+      els.filterSource.addEventListener('change', (e) => {
+        state.source = e.target.value;
+        render();
+      });
+      els.filterSearch.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        render();
+      });
+      els.toggleShortlistOnly.addEventListener('click', () => {
+        state.shortlistedOnly = !state.shortlistedOnly;
+        render();
+      });
+      els.resetFilters.addEventListener('click', () => {
+        state.region = 'ALL';
+        state.month = 'ALL';
+        state.genre = 'ALL';
+        state.status = 'ALL';
+        state.source = 'ALL';
+        state.search = '';
+        state.shortlistedOnly = false;
+
+        els.filterRegion.value = 'ALL';
+        els.filterMonth.value = 'ALL';
+        els.filterGenre.value = 'ALL';
+        els.filterStatus.value = 'ALL';
+        els.filterSource.value = 'ALL';
+        els.filterSearch.value = '';
+        render();
+      });
+      els.copyShortlistBtn.addEventListener('click', copyShortlistToClipboard);
+      els.downloadJsonBtn.addEventListener('click', downloadJson);
+      els.clearShortlistBtn.addEventListener('click', () => {
+        if (state.shortlist.size === 0) return;
+        state.shortlist.clear();
+        saveShortlist();
+        render();
+        showToast('Shortlist cleared.');
+      });
+    }
+
+    loadShortlist();
+    bindEvents();
+    loadInitialData();
+  </script>
+</body>
+</html>
