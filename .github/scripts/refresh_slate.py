@@ -71,8 +71,15 @@ req = urllib.request.Request(
     method="POST",
 )
 
-with urllib.request.urlopen(req, timeout=90) as resp:
-    body = json.loads(resp.read().decode("utf-8"))
+try:
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        body = json.loads(resp.read().decode("utf-8"))
+except urllib.error.HTTPError as e:
+    print(
+        f"HTTP {e.code} error body:\n{e.read().decode('utf-8', errors='replace')}",
+        file=sys.stderr,
+    )
+    raise
 
 candidates = body.get("candidates") or []
 parts = (candidates[0].get("content") or {}).get("parts") if candidates else None
