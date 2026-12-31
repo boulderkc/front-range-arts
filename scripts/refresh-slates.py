@@ -1,6 +1,7 @@
-
+from datetime import date, timedelta
 import json
 import os
+import re
 import sys
 import urllib.request
 
@@ -22,20 +23,33 @@ if not os.path.exists(path):
 with open(path, "r", encoding="utf-8") as f:
     current_data = json.load(f)
 
-# Swap to your current AI Studio model ID; check deprecations/routing before pinning.
+# Swap to your current AI Studio model ID; verify against your account/quota.
 model = os.environ.get("GEMINI_MODEL", "gemini-4-neon")
-url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={API_KEY}"
+url = f"[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/){model}:generateContent?key={API_KEY}"
+
+today = date.today()
+end_date = today + timedelta(days=90)
+
+prompt_path = f".github/prompts/{CATEGORY}.txt"
+with open(prompt_path, "r", encoding="utf-8") as f:
+    instructions = f.read()
+
+instructions = (
+    instructions
+    .replace("{{START_DATE}}", today.isoformat())
+    .replace("{{END_DATE}}", end_date.isoformat())
+)
 
 prompt = (
-    f"You are maintaining the JSON dataset for Front Range '{CATEGORY}' events at {path}. "
-    "Return ONLY valid JSON matching the existing top-level keys (meta, shows/items, watchlist if present). "
-    "Preserve provenance fields (synopsis_source_tier, synopsis_source_url, provenance_note) and never invent "
-    "unverified dates; mark uncertain runs as partial or tba. Update meta.updated to 2027-01-01 if refreshing.\n\n"
-    f"Current JSON:\n{json.dumps(current_data)}"
+    f"{instructions}\n\n"
+    f"Current JSON (use as your schema and baseline—update runs, add newly confirmed shows, "
+    f"prune runs that ended before {today.isoformat()}, and update meta.updated to {today.isoformat()}):\n"
+    f"{json.dumps(current_data)}"
 )
 
 payload = {
     "contents": [{"parts": [{"text": prompt}]}],
+    "tools": [{"google_search": {}}],
     "generationConfig": {"responseMimeType": "application/json"},
 }
 
@@ -49,8 +63,12 @@ req = urllib.request.Request(
 with urllib.request.urlopen(req, timeout=90) as resp:
     body = json.loads(resp.read().decode("utf-8"))
 
-text = body["candidates"][0]["content"]["parts"][0]["text"]
-parsed = json.loads(text)  # Fails loudly if invalid JSON
+candidates = body.get("candidates") or []
+parts = (candidates[0].get("content") or {}).get("parts") if candidates else None
+text = (parts[0].get("text") if parts else "") or ""
+cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+
+parsed = json.loads(cleaned)
 
 if not isinstance(parsed, dict) or "meta" not in parsed:
     raise ValueError("Refusing to overwrite: unexpected JSON structure.")
