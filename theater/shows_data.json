@@ -90,10 +90,10 @@
       "start_date": "2027-02-20",
       "end_date": "2027-02-21",
       "date_status": "confirmed",
-      "synopsis": "21st annual new-works festival weekend featuring four staged readings by Alejandro A. Alonso Galva, Đavid Lee Huỳnh, Erica Jensen, and DeLanna Studi alongside two world premiere productions.",
+      "synopsis": "21st annual new-works festival weekend featuring four staged readings—American Camelot by Alejandro A. Alonso Galva, Sorry, Mom (or, Confessions of a Ragin' Cajun Asian) by Đavid Lee Huỳnh, Black Friends by Erica Jensen, and 'I' Is for Invisible by DeLanna Studi—alongside world premiere productions of bogfriends and How to Conquer America.",
       "synopsis_source_tier": "host_page",
       "synopsis_source_url": "https://www.denvercenter.org/tickets-events/colorado-new-play-summit/",
-      "provenance_note": "Selected playwrights announced Oct 27, 2026; individual reading titles pending.",
+      "provenance_note": "Full lineup and reading titles verified from DCPA's Oct 27, 2026 announcement; a la carte tickets go on sale Jan 5, 2027.",
       "ticket_or_info_url": "https://www.denvercenter.org/tickets-events/colorado-new-play-summit/"
     },
     {
@@ -165,10 +165,10 @@
       "start_date": "2027-04-16",
       "end_date": "2027-05-23",
       "date_status": "confirmed",
-      "synopsis": "Solo theatrical memoir written and performed by Cherokee artist DeLanna Studi retracing her ancestors' 900-mile forced relocation along the Trail of Tears with her aging father.",
-      "synopsis_source_tier": "aggregator_or_press",
-      "synopsis_source_url": null,
-      "provenance_note": "Preview Apr 16, opening Apr 23, closing May 23, 2027; dates confirmed on DCPA Singleton listing, full synopsis via OnStage Colorado and BroadwayWorld casting notice.",
+      "synopsis": "Solo theatrical memoir written and performed by Cherokee artist DeLanna Studi retracing her ancestors' 900-mile forced relocation along the Trail of Tears with her aging father to understand her identity and relationship to the modern Cherokee Nation.",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://www.denvercenter.org/tickets-events/",
+      "provenance_note": "Preview Apr 16, opening Apr 23, closing May 23, 2027; verified on DCPA Singleton listing.",
       "ticket_or_info_url": "https://www.denvercenter.org/tickets-events/"
     },
     {
@@ -187,6 +187,21 @@
       "ticket_or_info_url": "https://www.denvercenter.org/tickets-events/"
     },
     {
+      "title": "Buena Vista Social Club",
+      "presenting_company": "DCPA Broadway",
+      "venue": "Temple Hoyne Buell Theatre",
+      "city": "Denver",
+      "genre": "Musical",
+      "start_date": "2027-04-27",
+      "end_date": "2027-05-09",
+      "date_status": "confirmed",
+      "synopsis": "Touring Broadway musical inspired by the legendary Cuban musicians, following singer Omara Portuondo and an ambitious young record producer as she returns to the recording studio.",
+      "synopsis_source_tier": "aggregator_or_press",
+      "synopsis_source_url": null,
+      "provenance_note": "Touring Broadway engagement verified Apr 27 – May 9, 2027 via DCPA subscription listing, Visit Denver, and Colorado.com.",
+      "ticket_or_info_url": "https://www.denvercenter.org/tickets-events/"
+    },
+    {
       "title": "Dial M for Murder",
       "presenting_company": "DCPA Theatre Company",
       "venue": "Helen Bonfils Theatre Complex - Kilstrom Theatre",
@@ -195,9 +210,9 @@
       "start_date": "2027-04-30",
       "end_date": "2027-05-30",
       "date_status": "confirmed",
-      "synopsis": "Jeffrey Hatcher's stage thriller adaptation of Frederick Knott's suspense classic about Tony Wendice's carefully engineered murder plot unraveling into a tense cat-and-mouse game.",
-      "synopsis_source_tier": "aggregator_or_press",
-      "synopsis_source_url": null,
+      "synopsis": "Jeffrey Hatcher's suspenseful adaptation of Hitchcock's cat-and-mouse thriller about Tony Wendice's plot for revenge against his cheating wife unraveling into a twisted web of deceit, jealousy, and betrayal.",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://www.denvercenter.org/tickets-events/",
       "provenance_note": "Concludes DCPA Theatre Company 2026/27 season; opens Apr 30, 2027 inside window. Directed by Nancy Keystone.",
       "ticket_or_info_url": "https://www.denvercenter.org/tickets-events/"
     },
@@ -403,12 +418,12 @@
       "city": "Denver",
       "genre": "Cabaret",
       "start_date": "2027-01-19",
-      "end_date": "2027-01-19",
+      "end_date": "2027-04-20",
       "date_status": "confirmed",
-      "synopsis": "Playful live debate night hosted at Buntport Theater's intimate Lincoln Park space.",
+      "synopsis": "Recurring Third Tuesday live debate night pitting teams of non-experts against one another in lively debates over mundane, inconsequential topics.",
       "synopsis_source_tier": "host_page",
       "synopsis_source_url": "https://buntport.com/shows/",
-      "provenance_note": "Single-date listing on Buntport calendar.",
+      "provenance_note": "Third Tuesday series verified on Buntport calendar (Jan 19 and Apr 20, 2027 confirmed in listings; check box office for Feb/Mar dates).",
       "ticket_or_info_url": "https://buntport.com/shows/"
     },
     {
@@ -420,10 +435,10 @@
       "start_date": "2027-01-20",
       "end_date": "2027-01-20",
       "date_status": "confirmed",
-      "synopsis": "True personal storytelling showcase on the theme \"HIDE.\"",
+      "synopsis": "True personal storytelling showcase on the theme 'HIDE.'",
       "synopsis_source_tier": "host_page",
       "synopsis_source_url": "https://buntport.com/shows/",
-      "provenance_note": "Guest performance verified on Buntport Theater shows calendar.",
+      "provenance_note": "Guest performance verified on Buntport Theater shows calendar (8:00–9:30 p.m.).",
       "ticket_or_info_url": "https://buntport.com/shows/"
     },
     {
@@ -453,7 +468,22 @@
       "synopsis": "Remount of Buntport's absurd original ensemble comedy exploring Franz Kafka's life and work set on ice.",
       "synopsis_source_tier": "host_page",
       "synopsis_source_url": "https://buntport.com/shows/",
-      "provenance_note": "Season 26 resident Buntport remount verified on Buntport Season 26 and archive pages.",
+      "provenance_note": "Season 26 resident Buntport remount verified on Buntport Season 26 and calendar pages.",
+      "ticket_or_info_url": "https://buntport.com/shows/"
+    },
+    {
+      "title": "FREAKY WEEKY FEST 2027",
+      "presenting_company": "idiot theatre (guest festival)",
+      "venue": "Buntport Theater",
+      "city": "Denver",
+      "genre": "Cabaret",
+      "start_date": "2027-04-08",
+      "end_date": "2027-04-10",
+      "date_status": "confirmed",
+      "synopsis": "Annual clown and alt-comedy festival featuring Denver DIY artists, comedians, and actors presenting experimental comedy and new stage works.",
+      "synopsis_source_tier": "external_production",
+      "synopsis_source_url": null,
+      "provenance_note": "Apr 8–10, 2027 at Buntport Theater verified via idiot theatre festival announcement; submissions open January 2027.",
       "ticket_or_info_url": "https://buntport.com/shows/"
     },
     {
@@ -466,9 +496,9 @@
       "end_date": "2027-01-10",
       "date_status": "confirmed",
       "synopsis": "Three original autobiographical monologues resisting injustice through courage, joy, and belonging, accompanied by live violin underscoring by Anthony Salvo and civic co-reader Rep. Elizabeth Velasco.",
-      "synopsis_source_tier": "aggregator_or_press",
-      "synopsis_source_url": null,
-      "provenance_note": "Guest presentation by Stories on Stage and Motus Theater at Su Teatro; 2:00 p.m. performance verified via Stories on Stage and Yellow Scene.",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://www.storiesonstage.org",
+      "provenance_note": "Guest presentation by Stories on Stage and Motus Theater at Su Teatro; 2:00 p.m. performance verified on Stories on Stage season page.",
       "ticket_or_info_url": "https://www.storiesonstage.org"
     },
     {
@@ -496,8 +526,8 @@
       "end_date": "2027-03-14",
       "date_status": "confirmed",
       "synopsis": "Mix of pop tunes and amusing stories designed to lift audiences' spirits, featuring Adrian Leigh Robinson and Marco Alberto Robinson.",
-      "synopsis_source_tier": "none_found",
-      "synopsis_source_url": null,
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://www.storiesonstage.org",
       "provenance_note": "Guest presentation at Su Teatro on Mar 14 (2:00 p.m.); separate performance Mar 13 (7:00 p.m.) at Nomad Playhouse in Boulder.",
       "ticket_or_info_url": "https://www.storiesonstage.org"
     },
@@ -526,9 +556,9 @@
       "end_date": "2027-04-04",
       "date_status": "confirmed",
       "synopsis": "Staged literary performance showcasing short stories by Colorado Book Award-winning author R.L. Maizes.",
-      "synopsis_source_tier": "none_found",
-      "synopsis_source_url": null,
-      "provenance_note": "Sun Apr 4, 2027 (2:00 p.m.) at Su Teatro verified on Stories on Stage 2026–27 season page and R.L. Maizes events listing.",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://www.storiesonstage.org",
+      "provenance_note": "Sun Apr 4, 2027 (2:00 p.m.) at Su Teatro verified on Stories on Stage 2026–27 season page.",
       "ticket_or_info_url": "https://www.storiesonstage.org"
     },
     {
@@ -540,11 +570,11 @@
       "start_date": "2027-01-28",
       "end_date": "2027-02-13",
       "date_status": "confirmed",
-      "synopsis": "Contemporary drama reimagining a real-life bridge incident to examine how modern life can erode humanity while still sparking courage and heroism.",
-      "synopsis_source_tier": "none_found",
+      "synopsis": "Colorado premiere drama by Irish playwright Sonya Kelly inspired by a 2017 Putney Bridge incident, following three unnamed strangers to examine how modern life erodes humanity while sparking courage and heroism.",
+      "synopsis_source_tier": "aggregator_or_press",
       "synopsis_source_url": null,
-      "provenance_note": "Guest run by Boulder Ensemble Theatre Company as part of The Savoy Denver anchor residency; official Savoy URL not verified in snippets.",
-      "ticket_or_info_url": null
+      "provenance_note": "Previews Jan 28–29, opening Jan 30, closing Feb 13, 2027 at The Savoy Denver; separate Boulder run Feb 18 – Mar 14 at Dairy Arts Center.",
+      "ticket_or_info_url": "https://betc.org/"
     },
     {
       "title": "Liberation",
@@ -555,11 +585,11 @@
       "start_date": "2027-02-25",
       "end_date": "2027-03-14",
       "date_status": "confirmed",
-      "synopsis": "Play by Bess Wohl moving between a 1970 Ohio women's consciousness-raising group and a daughter 50 years later searching for answers to the same questions.",
-      "synopsis_source_tier": "none_found",
-      "synopsis_source_url": null,
-      "provenance_note": "Guest run by Boulder Ensemble Theatre Company at The Savoy Denver (Thu–Sun); check BETC/Savoy box office directly for tickets.",
-      "ticket_or_info_url": null
+      "synopsis": "Colorado premiere of Bess Wohl's play moving between a 1970 Ohio women's consciousness-raising group and a daughter 50 years later searching for answers to the same questions (contains nudity; phone-free via Yondr).",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://betc.org/",
+      "provenance_note": "Previews Feb 25–26, opening Feb 27, closing Mar 14, 2027 at The Savoy Denver; separate Boulder run Mar 18 – Apr 4 at Nomad Playhouse.",
+      "ticket_or_info_url": "https://betc.org/"
     },
     {
       "title": "Yuletide Creature Christmas",
@@ -619,6 +649,21 @@
       "synopsis_source_tier": "aggregator_or_press",
       "synopsis_source_url": null,
       "provenance_note": "Scheduled Saturdays Feb 20, Feb 27, Apr 10, and Apr 24, 2027 verified via Do303 listing citing Clocktower Cabaret.",
+      "ticket_or_info_url": "https://www.clocktowercabaret.com/"
+    },
+    {
+      "title": "Alice: WASTED in Wonderland",
+      "presenting_company": "Acting Tipsy Theatre Co. (guest presentation)",
+      "venue": "Clocktower Cabaret",
+      "city": "Denver",
+      "genre": "Cabaret",
+      "start_date": "2027-02-21",
+      "end_date": "2027-03-04",
+      "date_status": "confirmed",
+      "synopsis": "Adult interactive parody of Lewis Carroll's tale following twentysomething Alice on a Wonderland bar crawl; each show, one actor is randomly selected onstage to play Alice tipsy amid drinking challenges and audience participation (21+).",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://www.clocktowercabaret.com/",
+      "provenance_note": "Performances Sun Feb 21 (7:30 p.m.), Sun Feb 28 (7:30 p.m.), and Thu Mar 4 (7:30 p.m.) at Clocktower Cabaret; separate runs at Bas Bleu (Fort Collins) and Vintage Theatre (Aurora).",
       "ticket_or_info_url": "https://www.clocktowercabaret.com/"
     },
     {
@@ -727,6 +772,81 @@
       "ticket_or_info_url": "https://risecomedy.com/"
     },
     {
+      "title": "The Storytelling Show",
+      "presenting_company": "Chaos Bloom Theater",
+      "venue": "Chaos Bloom Theater",
+      "city": "Denver",
+      "genre": "Cabaret",
+      "start_date": "2027-01-02",
+      "end_date": "2027-05-01",
+      "date_status": "confirmed",
+      "synopsis": "Monthly live storytelling showcase on the 2027 theme 'Choose Your Own Adventure,' featuring featured storytellers, a host, and one audience member chosen live.",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://chaosbloom.com/",
+      "provenance_note": "First Saturdays at 7:00 p.m. (Jan 2, Feb 6, Mar 6, Apr 3, May 1, 2027; continues Jun 5 outside window) verified on Chaos Bloom calendar.",
+      "ticket_or_info_url": "https://chaosbloom.com/"
+    },
+    {
+      "title": "Mainstage Players",
+      "presenting_company": "Chaos Bloom Theater (resident ensemble)",
+      "venue": "Chaos Bloom Theater",
+      "city": "Denver",
+      "genre": "Cabaret",
+      "start_date": "2027-01-02",
+      "end_date": "2027-03-27",
+      "date_status": "confirmed",
+      "synopsis": "Weekly Saturday night long-form improv comedy showcase featuring Chaos Bloom's resident cast, teachers, and special guests trained in NYC, LA, Chicago, and Denver.",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://chaosbloom.com/",
+      "provenance_note": "Recurring Saturdays at 8:00 p.m. (Jan 2 through Mar 27, 2027 dates listed on Chaos Bloom ticketing page).",
+      "ticket_or_info_url": "https://chaosbloom.com/"
+    },
+    {
+      "title": "Thank You Sketch Show",
+      "presenting_company": "Chaos Bloom Theater",
+      "venue": "Chaos Bloom Theater",
+      "city": "Denver",
+      "genre": "Cabaret",
+      "start_date": "2027-01-29",
+      "end_date": "2027-01-29",
+      "date_status": "confirmed",
+      "synopsis": "Live sketch comedy show at Chaos Bloom Theater.",
+      "synopsis_source_tier": "none_found",
+      "synopsis_source_url": null,
+      "provenance_note": "Fri Jan 29, 2027 (8:00–9:00 p.m.) verified on Chaos Bloom calendar; detailed show description not listed in snippet.",
+      "ticket_or_info_url": "https://chaosbloom.com/"
+    },
+    {
+      "title": "Uncanny Valley Clown Jam",
+      "presenting_company": "Chaos Bloom Theater",
+      "venue": "Chaos Bloom Theater",
+      "city": "Denver",
+      "genre": "Cabaret",
+      "start_date": "2027-02-07",
+      "end_date": "2027-02-07",
+      "date_status": "confirmed",
+      "synopsis": "Free first-Sunday community alt-comedy and clown jam hosted by Alice Gillette (idiot theatre), offering stage time to workshop experimental bits and clown pieces.",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://chaosbloom.com/",
+      "provenance_note": "Sun Feb 7, 2027 (5:30–7:00 p.m.) verified on Chaos Bloom calendar; ongoing first-Sunday series.",
+      "ticket_or_info_url": "https://chaosbloom.com/"
+    },
+    {
+      "title": "A Big Day for Baseball: A Magic Tree House Adventure",
+      "presenting_company": "Denver Children's Theatre (Mizel Arts and Culture Center)",
+      "venue": "Mizel Arts and Culture Center",
+      "city": "Denver",
+      "genre": "Musical",
+      "start_date": "2027-02-18",
+      "end_date": "2027-03-14",
+      "date_status": "confirmed",
+      "synopsis": "Musical adaptation of Mary Pope Osborne's Magic Tree House story following siblings Jack and Annie as they travel back to April 15, 1947 to witness Jackie Robinson breaking Major League Baseball's color barrier.",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://www.jccdenver.org/",
+      "provenance_note": "Runs Feb 18 – Mar 14, 2027 (Mon–Fri 11:00 a.m., Sun 10:00 a.m., plus Feb 22 4:00 p.m.; free SCFD & Accessibility Day Sun Feb 21). Separate Lafayette Arts HUB run Feb 10–13.",
+      "ticket_or_info_url": "https://www.jccdenver.org/"
+    },
+    {
       "title": "Endgame",
       "presenting_company": "University of Denver Theatre Department (collegiate)",
       "venue": "Newman Center - Byron Theatre",
@@ -802,6 +922,21 @@
       "ticket_or_info_url": "https://newmancenterpresents.com/"
     },
     {
+      "title": "Courting the Cactus Trophy (Staged Reading)",
+      "presenting_company": "And Toto too Theatre Company (guest presentation)",
+      "venue": "Roaming Gnome Theatre",
+      "city": "Aurora",
+      "genre": "Play",
+      "start_date": "2027-01-12",
+      "end_date": "2027-01-12",
+      "date_status": "confirmed",
+      "synopsis": "Rehearsed staged reading of Carrie Printz's new comedy about Justine inviting her three best high school friends to celebrate their 50th birthdays at an Arizona tennis resort while leaving out a few key details.",
+      "synopsis_source_tier": "aggregator_or_press",
+      "synopsis_source_url": null,
+      "provenance_note": "Season 22 Main Stage Reading Series opener, Tue Jan 12, 2027 (7:00–9:30 p.m.) at Roaming Gnome Theatre in Aurora, directed by Susan Lyles; tickets on sale Jan 1 via SimpleTix.",
+      "ticket_or_info_url": null
+    },
+    {
       "title": "Ordinary Days",
       "presenting_company": "Vintage Theatre Productions (resident company)",
       "venue": "Vintage Theatre",
@@ -832,6 +967,21 @@
       "ticket_or_info_url": "https://www.vintagetheatre.org/"
     },
     {
+      "title": "Alice: WASTED in Wonderland",
+      "presenting_company": "Acting Tipsy Theatre Co. (guest rental)",
+      "venue": "Vintage Theatre",
+      "city": "Aurora",
+      "genre": "Cabaret",
+      "start_date": "2027-02-05",
+      "end_date": "2027-02-06",
+      "date_status": "confirmed",
+      "synopsis": "Adult interactive parody of Lewis Carroll's tale following twentysomething Alice on a Wonderland bar crawl; each show, one actor is randomly selected onstage to play Alice tipsy amid drinking challenges and audience participation (18+).",
+      "synopsis_source_tier": "external_production",
+      "synopsis_source_url": null,
+      "provenance_note": "Fri Feb 5 and Sat Feb 6, 2027 (8:00 p.m.) at Vintage Theatre verified via Acting Tipsy Theatre Co. site; separate runs at Bas Bleu (Fort Collins) and Clocktower Cabaret (Denver).",
+      "ticket_or_info_url": "https://www.vintagetheatre.org/"
+    },
+    {
       "title": "My Bloody Valentine",
       "presenting_company": "One Night Stand Theater (guest rental)",
       "venue": "Vintage Theatre",
@@ -858,7 +1008,7 @@
       "synopsis": "Musical by Irene Sankoff and David Hein depicting how the small town of Gander, Newfoundland sheltered 7,000 stranded air passengers diverted after the 9/11 attacks.",
       "synopsis_source_tier": "host_page",
       "synopsis_source_url": "https://www.vintagetheatre.org/",
-      "provenance_note": "Host page lists Feb 20 – Mar 21, 2027 (note BroadwayWorld separately listed Feb 26 – Mar 28 — verify directly with box office).",
+      "provenance_note": "Vintage Theatre listing and community theater calendar confirm Feb 20 – Mar 21, 2027 (Industry Night Denver Actors Fund benefit Mon Mar 1); BroadwayWorld separately lists Feb 26 – Mar 28 — verify directly with box office.",
       "ticket_or_info_url": "https://www.vintagetheatre.org/"
     },
     {
@@ -907,6 +1057,36 @@
       "ticket_or_info_url": "https://www.thepeoplesbuilding.com/"
     },
     {
+      "title": "Sin Eaters",
+      "presenting_company": "Miscreant Theatre Collective (guest rental)",
+      "venue": "The People's Building",
+      "city": "Aurora",
+      "genre": "Play",
+      "start_date": "2027-03-04",
+      "end_date": "2027-03-14",
+      "date_status": "confirmed",
+      "synopsis": "Anna Ouyang Moench's noir thriller about Mary, a social media content moderator who stumbles upon a graphic video that makes her question her relationship, sanity, and capacity for violence.",
+      "synopsis_source_tier": "external_production",
+      "synopsis_source_url": null,
+      "provenance_note": "Dates Mar 4–14, 2027 at The People's Building verified via Theatrical Rights Worldwide, Denver Gazette, and BroadwayWorld; synopsis via TRW licensing page.",
+      "ticket_or_info_url": "https://www.thepeoplesbuilding.com/"
+    },
+    {
+      "title": "Come From Away",
+      "presenting_company": "Guest rental (presenter TBA)",
+      "venue": "The People's Building",
+      "city": "Aurora",
+      "genre": "Musical",
+      "start_date": "2027-03-19",
+      "end_date": "2027-03-21",
+      "date_status": "confirmed",
+      "synopsis": "Musical by Irene Sankoff and David Hein telling the true story of Gander, Newfoundland welcoming thousands of stranded airline passengers diverted after September 11.",
+      "synopsis_source_tier": "external_production",
+      "synopsis_source_url": null,
+      "provenance_note": "Separate Aurora engagement listed for Mar 19–21, 2027 at The People's Building via BroadwayWorld and community theater calendars; confirm presenting troupe directly with venue.",
+      "ticket_or_info_url": "https://www.thepeoplesbuilding.com/"
+    },
+    {
       "title": "August Wilson's Two Trains Running",
       "presenting_company": "Aurora Fox Arts Center (resident company)",
       "venue": "Aurora Fox Mainstage",
@@ -952,6 +1132,21 @@
       "ticket_or_info_url": "https://arvadacenter.org/theatre/subscribe"
     },
     {
+      "title": "Pete the Cat",
+      "presenting_company": "Arvada Center (TYA)",
+      "venue": "Arvada Center",
+      "city": "Arvada",
+      "genre": "Musical",
+      "start_date": "2027-01-26",
+      "end_date": "2027-05-07",
+      "date_status": "confirmed",
+      "synopsis": "Musical by Sarah Hammond and Will Aronson based on Kimberly and James Dean's books, following guitar-playing, skateboarding Pete the Cat after the Biddle family adopts him and he helps their son Jimmy find his creative side.",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://arvadacenter.org/",
+      "provenance_note": "Overall run Jan 26 – May 7, 2027 (Main Stage school shows Jan 26–Feb 26, sensory-friendly Fri Feb 12 at 1:00 p.m., public Saturdays Feb 13 & Feb 20 at 11:00 a.m./1:00 p.m., Black Box dates Apr 24 & May 1).",
+      "ticket_or_info_url": "https://arvadacenter.org/"
+    },
+    {
       "title": "Doubt: A Parable",
       "presenting_company": "Arvada Center",
       "venue": "Black Box Theatre at Arvada Center",
@@ -963,23 +1158,8 @@
       "synopsis": "John Patrick Shanley's tense 1964 Bronx parish drama probing certainty, authority, and accusation.",
       "synopsis_source_tier": "host_page",
       "synopsis_source_url": "https://arvadacenter.org/theatre/subscribe",
-      "provenance_note": "Black Box Theatre production (90 minutes, no intermission) verified on Arvada Center ticketing listing.",
+      "provenance_note": "Previews Feb 10–11, regular run Feb 12 – Mar 28, 2027 in Black Box Theatre (90 minutes, no intermission).",
       "ticket_or_info_url": "https://arvadacenter.org/theatre/subscribe"
-    },
-    {
-      "title": "Pete the Cat",
-      "presenting_company": "Arvada Center (TYA)",
-      "venue": "Arvada Center",
-      "city": "Arvada",
-      "genre": "Musical",
-      "start_date": "2027-02-12",
-      "end_date": null,
-      "date_status": "partial",
-      "synopsis": "Children's theatre production featuring Pete the Cat, including a sensory-friendly performance.",
-      "synopsis_source_tier": "none_found",
-      "synopsis_source_url": null,
-      "provenance_note": "Feb 12, 2027 (1:00 p.m. and sensory-friendly showing) verified on Arvada Center calendar; closing date and plot summary not confirmed.",
-      "ticket_or_info_url": "https://arvadacenter.org/"
     },
     {
       "title": "Dear Evan Hansen",
@@ -1083,7 +1263,7 @@
       "synopsis": "Winter tale of adventure and friendship for young audiences and families, adapted from Hans Christian Andersen's fairytale.",
       "synopsis_source_tier": "host_page",
       "synopsis_source_url": "https://minersalley.com/",
-      "provenance_note": "Opening date Feb 13, 2027 (1:00 p.m.) verified on event aggregators; exact closing date not confirmed in host snippets.",
+      "provenance_note": "Opening date Feb 13, 2027 (1:00 p.m.) with 8 total performances listed on FunScout; exact closing date not confirmed in host snippets.",
       "ticket_or_info_url": "https://minersalley.com/"
     },
     {
@@ -1335,11 +1515,11 @@
       "start_date": "2027-04-11",
       "end_date": "2027-04-11",
       "date_status": "confirmed",
-      "synopsis": "60-minute operatic reimagining of Franz Schubert's 1823 song cycle Die schöne Müllerin with concept and lyrics by Victoria Erickson and arrangement/new English translation by Jodi Goble.",
-      "synopsis_source_tier": "none_found",
-      "synopsis_source_url": null,
-      "provenance_note": "Art Song Colorado 2026–27 season page lists Sun Apr 11, 2027 (3:00 p.m.) at Bethany Lutheran Church in Centennial (a separate show page listed Apr 17 Denver — verify directly with presenter).",
-      "ticket_or_info_url": null
+      "synopsis": "60-minute fully staged English-language operatic reimagining of Franz Schubert's 1823 song cycle Die schöne Müllerin with concept and lyrics by Victoria Erickson and arrangement/new English translation by Jodi Goble.",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://artsongcolorado.org/",
+      "provenance_note": "Art Song Colorado season ticket page lists Sun Apr 11, 2027 (3:00 p.m.) at Bethany Lutheran Church (4500 E Hampden Ave, Cherry Hills Village/Centennial area); a separate show page line also noted Apr 17 Denver — verify directly with presenter.",
+      "ticket_or_info_url": "https://artsongcolorado.org/"
     },
     {
       "title": "Matthew Morrison",
@@ -1470,10 +1650,10 @@
       "start_date": "2027-02-10",
       "end_date": "2027-02-10",
       "date_status": "confirmed",
-      "synopsis": "Family stage adaptation of Dr. Seuss's classic story.",
-      "synopsis_source_tier": "none_found",
+      "synopsis": "Energetic stage adaptation of Dr. Seuss's classic story following Sally and her brother on a rainy afternoon turned upside down by the mischievous Cat in the Hat, Thing One, and Thing Two.",
+      "synopsis_source_tier": "aggregator_or_press",
       "synopsis_source_url": null,
-      "provenance_note": "Single-night School/Family presentation (6:30 p.m.) verified on Parker Arts calendar.",
+      "provenance_note": "Single-night School/Family presentation (6:30 p.m.) verified on Parker Arts calendar; synopsis via BroadwayWorld.",
       "ticket_or_info_url": "https://parkerarts.org/"
     },
     {
@@ -1523,18 +1703,18 @@
     },
     {
       "title": "Little Women",
-      "presenting_company": "Evergreen Players (resident company)",
+      "presenting_company": "Ovation West Performing Arts (Ovation West Theatre Company & Evergreen Chorale)",
       "venue": "Evergreen Center Stage",
       "city": "Evergreen",
       "genre": "Musical",
-      "start_date": "2027-02-26",
+      "start_date": "2027-02-19",
       "end_date": "2027-03-14",
       "date_status": "confirmed",
-      "synopsis": "Stage musical adaptation based on Louisa May Alcott's classic novel.",
+      "synopsis": "Broadway musical adaptation of Louisa May Alcott's classic novel with music by Jason Howland, following four spirited sisters as they celebrate family bonds and navigate life together, performed by alternating adult and teen casts.",
       "synopsis_source_tier": "aggregator_or_press",
       "synopsis_source_url": null,
-      "provenance_note": "Verified Fri–Sun run (Feb 26 – Mar 14, 2027) via OnStage Colorado calendar.",
-      "ticket_or_info_url": "https://evergreenplayers.org/"
+      "provenance_note": "Corrected from baseline JSON (was misattributed to Evergreen Players). Previews Feb 19–21 (incl. wiggle-friendly Feb 20); regular run Feb 26 – Mar 14, 2027 verified via Ovation West and OnStage Colorado.",
+      "ticket_or_info_url": null
     },
     {
       "title": "Disney's Descendants: The Musical",
@@ -1560,10 +1740,10 @@
       "start_date": "2027-03-12",
       "end_date": "2027-03-14",
       "date_status": "confirmed",
-      "synopsis": "Youth musical adaptation of the animated film Trolls.",
-      "synopsis_source_tier": "none_found",
+      "synopsis": "Colorful youth musical adaptation of the DreamWorks animated film celebrating friendship, happiness, and discovering what makes each person special.",
+      "synopsis_source_tier": "aggregator_or_press",
       "synopsis_source_url": null,
-      "provenance_note": "Dates Mar 12–14, 2027 verified via BroadwayWorld listing for StageDoor Theatre.",
+      "provenance_note": "Dates Mar 12–14, 2027 and synopsis verified via BroadwayWorld listing for StageDoor Theatre.",
       "ticket_or_info_url": "https://www.StageDoorTheatre.org"
     },
     {
@@ -1593,7 +1773,67 @@
       "synopsis": "Musical comedy based on the DreamWorks film following an ogre, a wisecracking Donkey, and Princess Fiona as fairytale misfits invade Shrek's swamp.",
       "synopsis_source_tier": "host_page",
       "synopsis_source_url": "https://artshub.org/",
-      "provenance_note": "Host page confirms Jan 15–31, 2027 (note CTG listing erroneously showed repeating Feb dates; verify directly with Arts HUB).",
+      "provenance_note": "Host page confirms Jan 15–31, 2027.",
+      "ticket_or_info_url": "https://artshub.org/"
+    },
+    {
+      "title": "Thespians: Exposed",
+      "presenting_company": "The Arts HUB (resident company)",
+      "venue": "The Arts HUB",
+      "city": "Lafayette",
+      "genre": "Play",
+      "start_date": "2027-01-27",
+      "end_date": "2027-01-27",
+      "date_status": "confirmed",
+      "synopsis": "Presented like an investigative TV show, a collection of eight 10-minute scenes reexamining familiar fairy tales and classic characters with unexpected backstories.",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://artshub.org/",
+      "provenance_note": "Wed Jan 27, 2027 (6:00 p.m.) verified directly on The Arts HUB events page.",
+      "ticket_or_info_url": "https://artshub.org/"
+    },
+    {
+      "title": "Bob and Jean: A Love Story",
+      "presenting_company": "The Arts HUB (guest/special engagement)",
+      "venue": "The Arts HUB",
+      "city": "Lafayette",
+      "genre": "Play",
+      "start_date": "2027-02-05",
+      "end_date": "2027-02-06",
+      "date_status": "confirmed",
+      "synopsis": "Stage production titled Bob and Jean: A Love Story presented at The Arts HUB in Lafayette.",
+      "synopsis_source_tier": "none_found",
+      "synopsis_source_url": null,
+      "provenance_note": "Feb 5–6, 2027 listed on The Arts HUB homepage; full synopsis not indexed in snippet.",
+      "ticket_or_info_url": "https://artshub.org/"
+    },
+    {
+      "title": "A Big Day for Baseball: A Magic Tree House Adventure",
+      "presenting_company": "Denver Children's Theatre (guest presentation)",
+      "venue": "The Arts HUB",
+      "city": "Lafayette",
+      "genre": "Musical",
+      "start_date": "2027-02-10",
+      "end_date": "2027-02-13",
+      "date_status": "confirmed",
+      "synopsis": "Musical adaptation of Mary Pope Osborne's Magic Tree House story following siblings Jack and Annie as they travel back to April 15, 1947 to witness Jackie Robinson breaking Major League Baseball's color barrier.",
+      "synopsis_source_tier": "aggregator_or_press",
+      "synopsis_source_url": null,
+      "provenance_note": "Guest run Feb 10–13, 2027 (10:00 a.m. and 12:00 p.m.) at The Arts HUB verified via AllEvents and Mizel Ticketor; separate Denver run Feb 18 – Mar 14 at Mizel Arts and Culture Center.",
+      "ticket_or_info_url": "https://www.jccdenver.org/"
+    },
+    {
+      "title": "Little Women (Adult Cast)",
+      "presenting_company": "The Arts HUB (resident company)",
+      "venue": "The Arts HUB",
+      "city": "Lafayette",
+      "genre": "Musical",
+      "start_date": "2027-03-05",
+      "end_date": "2027-03-21",
+      "date_status": "confirmed",
+      "synopsis": "Adult mainstage staging of the musical adaptation of Louisa May Alcott's novel following Jo, Meg, Beth, and Amy March growing up during Civil War America, whose cast also mentors the teen company.",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://artshub.org/",
+      "provenance_note": "Mar 5–21, 2027 verified directly on The Arts HUB events page; separate Youth Cast performances run Mar 6–20.",
       "ticket_or_info_url": "https://artshub.org/"
     },
     {
@@ -1609,6 +1849,21 @@
       "synopsis_source_tier": "host_page",
       "synopsis_source_url": "https://artshub.org/",
       "provenance_note": "Mar 6–20, 2027 verified directly on The Arts HUB events page.",
+      "ticket_or_info_url": "https://artshub.org/"
+    },
+    {
+      "title": "Bye Bye Birdie",
+      "presenting_company": "The Arts HUB (resident company)",
+      "venue": "The Arts HUB",
+      "city": "Lafayette",
+      "genre": "Musical",
+      "start_date": "2027-04-16",
+      "end_date": "2027-04-18",
+      "date_status": "confirmed",
+      "synopsis": "Classic musical comedy set in 1958 when rock-and-roll idol Conrad Birdie is drafted into the Army and his agent and secretary stage a farewell performance in Sweet Apple, Ohio.",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://artshub.org/",
+      "provenance_note": "Apr 16–18, 2027 verified directly on The Arts HUB events page and BroadwayWorld.",
       "ticket_or_info_url": "https://artshub.org/"
     },
     {
@@ -1642,18 +1897,33 @@
       "ticket_or_info_url": "https://www.centerstagetheatrecompany.org/"
     },
     {
+      "title": "These Shining Lives",
+      "presenting_company": "Coal Creek Theater of Louisville (resident company)",
+      "venue": "Louisville Center for the Arts",
+      "city": "Louisville",
+      "genre": "Play",
+      "start_date": "2027-02-26",
+      "end_date": "2027-03-13",
+      "date_status": "confirmed",
+      "synopsis": "Melanie Marnich's drama based on the true story of women employed at the Radium Dial Company in the 1920s who fought for justice after developing radiation poisoning.",
+      "synopsis_source_tier": "external_production",
+      "synopsis_source_url": null,
+      "provenance_note": "Dates Feb 26 – Mar 13, 2027 at Louisville Center for the Arts verified via BroadwayWorld Colorado listings for Coal Creek Theater of Louisville; synopsis reflects published play summary.",
+      "ticket_or_info_url": "http://www.cctlouisville.org"
+    },
+    {
       "title": "9 to 5 Jr.",
       "presenting_company": "CenterStage Theatre Company (youth production)",
       "venue": "CenterStage Black Box Theatre",
       "city": "Louisville",
       "genre": "Musical",
-      "start_date": "2027-04-25",
+      "start_date": "2027-04-16",
       "end_date": "2027-04-25",
-      "date_status": "partial",
-      "synopsis": "Youth musical production of 9 to 5 Jr. presented by CenterStage Theatre Company (Grades 6–12).",
-      "synopsis_source_tier": "none_found",
-      "synopsis_source_url": null,
-      "provenance_note": "Performance 8 confirmed Apr 25, 2027 (1:00 p.m.) on CenterStage calendar; earlier performance dates not indexed in snippet.",
+      "date_status": "confirmed",
+      "synopsis": "60-minute adaptation of Dolly Parton's musical comedy set in the late 1970s in which three coworkers team up to overthrow their bully boss and transform their workplace (Grades 6–12).",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://www.centerstagetheatrecompany.org/",
+      "provenance_note": "Eight performances verified Apr 16–18 and Apr 23–25, 2027 on CenterStage Theatre Company site and Active.com listing.",
       "ticket_or_info_url": "https://www.centerstagetheatrecompany.org/"
     },
     {
@@ -1728,7 +1998,7 @@
       "synopsis": "Musical comedy following four young singers given one unexpected chance to return to the stage for the close-harmony concert they never got to perform.",
       "synopsis_source_tier": "none_found",
       "synopsis_source_url": null,
-      "provenance_note": "Fri/Sat evenings and Sun matinees Jan 2 – Mar 14, 2027 verified on Jesters Dinner Theatre site (preview NYE Dec 31, 2026).",
+      "provenance_note": "Fri/Sat evenings and Sun matinees Jan 2 – Mar 14, 2027 verified on Jesters Dinner Theatre site (note BroadwayWorld separately lists Dec 31 – Feb 28 — verify closing date with box office).",
       "ticket_or_info_url": "https://jesterstheatre.com/"
     },
     {
@@ -1762,6 +2032,36 @@
       "ticket_or_info_url": "https://jesterstheatre.com/"
     },
     {
+      "title": "Godspell",
+      "presenting_company": "Jesters Repertory Theatre",
+      "venue": "Jesters Dinner Theatre",
+      "city": "Longmont",
+      "genre": "Musical",
+      "start_date": "2027-04-01",
+      "end_date": "2027-04-22",
+      "date_status": "confirmed",
+      "synopsis": "Stephen Schwartz's uplifting musical featuring parables and songs including 'Day by Day' drawn from the Gospel of Matthew.",
+      "synopsis_source_tier": "external_production",
+      "synopsis_source_url": null,
+      "provenance_note": "Apr 1–22, 2027 run at Jesters Repertory Theatre in Longmont verified via BroadwayWorld Colorado listings.",
+      "ticket_or_info_url": "https://jesterstheatre.com/"
+    },
+    {
+      "title": "Peter and the Starcatcher",
+      "presenting_company": "The Spark Theater Company (mentorship production)",
+      "venue": "The Spark",
+      "city": "Boulder",
+      "genre": "Play",
+      "start_date": "2027-02-05",
+      "end_date": "2027-02-14",
+      "date_status": "confirmed",
+      "synopsis": "Tony-winning swashbuckling prequel to Peter Pan by Rick Elice with music by Wayne Barker, based on the novel by Dave Barry and Ridley Pearson.",
+      "synopsis_source_tier": "aggregator_or_press",
+      "synopsis_source_url": null,
+      "provenance_note": "Feb 5–14, 2027 at The Spark in Boulder verified via BroadwayWorld Colorado listings.",
+      "ticket_or_info_url": null
+    },
+    {
       "title": "Faster Horses",
       "presenting_company": "Local Theater Company",
       "venue": "Dairy Arts Center - Grace Gamm Theater",
@@ -1777,6 +2077,36 @@
       "ticket_or_info_url": "https://www.localtheaterco.org/"
     },
     {
+      "title": "Once Upon a Bridge",
+      "presenting_company": "Boulder Ensemble Theatre Company (BETC) (resident company)",
+      "venue": "Dairy Arts Center - Carsen Theater",
+      "city": "Boulder",
+      "genre": "Play",
+      "start_date": "2027-02-18",
+      "end_date": "2027-03-14",
+      "date_status": "confirmed",
+      "synopsis": "Colorado premiere drama by Irish playwright Sonya Kelly inspired by a 2017 Putney Bridge incident, following three unnamed strangers to examine how modern life erodes humanity while sparking courage and heroism.",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://betc.org/",
+      "provenance_note": "Preview Feb 18, opening Feb 19, closing Mar 14, 2027 at Dairy Arts Center (Carsen Theater); separate Denver run Jan 28 – Feb 13 at The Savoy Denver.",
+      "ticket_or_info_url": "https://betc.org/"
+    },
+    {
+      "title": "Next to Normal",
+      "presenting_company": "The Spark Theater Company (mentorship production)",
+      "venue": "The Spark",
+      "city": "Boulder",
+      "genre": "Musical",
+      "start_date": "2027-03-12",
+      "end_date": "2027-03-21",
+      "date_status": "confirmed",
+      "synopsis": "Pulitzer Prize- and Tony-winning rock musical by Brian Yorkey and Tom Kitt about a suburban family grappling with mental illness, grief, and a long-buried secret.",
+      "synopsis_source_tier": "aggregator_or_press",
+      "synopsis_source_url": null,
+      "provenance_note": "Mar 12–21, 2027 at The Spark in Boulder verified via BroadwayWorld Colorado listings and The Spark audition notices.",
+      "ticket_or_info_url": null
+    },
+    {
       "title": "Whatever Gets You Through the Night",
       "presenting_company": "Stories on Stage (guest presentation)",
       "venue": "Nomad Playhouse",
@@ -1786,10 +2116,25 @@
       "end_date": "2027-03-13",
       "date_status": "confirmed",
       "synopsis": "Mix of pop tunes and amusing stories designed to lift audiences' spirits, featuring Adrian Leigh Robinson and Marco Alberto Robinson.",
-      "synopsis_source_tier": "none_found",
-      "synopsis_source_url": null,
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://www.storiesonstage.org",
       "provenance_note": "Sat Mar 13, 2027 (7:00 p.m.) at Nomad Playhouse; separate performance Mar 14 (2:00 p.m.) at Su Teatro in Denver.",
       "ticket_or_info_url": "https://www.storiesonstage.org"
+    },
+    {
+      "title": "Liberation",
+      "presenting_company": "Boulder Ensemble Theatre Company (BETC)",
+      "venue": "Nomad Playhouse",
+      "city": "Boulder",
+      "genre": "Play",
+      "start_date": "2027-03-18",
+      "end_date": "2027-04-04",
+      "date_status": "confirmed",
+      "synopsis": "Colorado premiere of Bess Wohl's play moving between a 1970 Ohio women's consciousness-raising group and a daughter 50 years later searching for answers to the same questions (contains nudity; phone-free via Yondr).",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://betc.org/",
+      "provenance_note": "Preview Mar 18, opening Mar 19, closing Apr 4, 2027 at The Nomad Playhouse (1410 Quince Ave, Boulder); separate Denver run Feb 25 – Mar 14 at The Savoy Denver.",
+      "ticket_or_info_url": "https://betc.org/"
     },
     {
       "title": "The Confidential Clerk",
@@ -1863,7 +2208,7 @@
       "synopsis": "Lucy Prebble's drama following a man and a woman who fall in love during a clinical trial for an antidepressant, questioning whether their feelings are real or chemically induced.",
       "synopsis_source_tier": "host_page",
       "synopsis_source_url": "https://thedairy.org/whats-happening/theater/",
-      "provenance_note": "Previews Apr 15–16, opening Apr 17, closing May 9, 2027 verified on Dairy Arts Center theater calendar.",
+      "provenance_note": "Directed by Allison Watrous. Previews Apr 15–16, opening Apr 17, closing May 9, 2027 verified on Dairy Arts Center theater calendar.",
       "ticket_or_info_url": "https://thedairy.org/whats-happening/theater/"
     },
     {
@@ -1880,6 +2225,21 @@
       "synopsis_source_url": "https://www.localtheaterco.org/",
       "provenance_note": "Dates Apr 16–18, 2027 verified on Local Theater Company site (lists Location TBA; June 2026 Season 16 announcement listed Nomad Playhouse).",
       "ticket_or_info_url": "https://www.localtheaterco.org/"
+    },
+    {
+      "title": "Disney's Finding Nemo (60-minute Family Musical)",
+      "presenting_company": "The Spark Theater Company (mentorship production)",
+      "venue": "The Spark",
+      "city": "Boulder",
+      "genre": "Musical",
+      "start_date": "2027-04-23",
+      "end_date": "2027-05-09",
+      "date_status": "confirmed",
+      "synopsis": "60-minute family musical adaptation of Disney-Pixar's Finding Nemo.",
+      "synopsis_source_tier": "none_found",
+      "synopsis_source_url": null,
+      "provenance_note": "Apr 23 – May 9, 2027 at The Spark in Boulder verified via BroadwayWorld Colorado listings.",
+      "ticket_or_info_url": null
     },
     {
       "title": "Romeo and Juliet",
@@ -2026,10 +2386,25 @@
       "end_date": "2027-01-18",
       "date_status": "confirmed",
       "synopsis": "Nine-time Tony Award-winning satirical musical comedy about two mismatched missionaries sent halfway across the world to Uganda.",
-      "synopsis_source_tier": "none_found",
-      "synopsis_source_url": null,
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://ucstars.com/",
       "provenance_note": "One-night Greeley engagement Mon Jan 18, 2027 (7:30 p.m.) at Monfort Concert Hall; separate venue from Denver Buell and Colorado Springs Pikes Peak runs.",
-      "ticket_or_info_url": null
+      "ticket_or_info_url": "https://ucstars.com/"
+    },
+    {
+      "title": "Alice: WASTED in Wonderland",
+      "presenting_company": "Acting Tipsy Theatre Co. (guest rental)",
+      "venue": "Bas Bleu Theatre",
+      "city": "Fort Collins",
+      "genre": "Cabaret",
+      "start_date": "2027-01-08",
+      "end_date": "2027-01-23",
+      "date_status": "confirmed",
+      "synopsis": "Adult interactive parody of Lewis Carroll's tale following twentysomething Alice on a Wonderland bar crawl; each show, one actor is randomly selected onstage to play Alice tipsy amid drinking challenges and audience participation (18+).",
+      "synopsis_source_tier": "external_production",
+      "synopsis_source_url": null,
+      "provenance_note": "Fridays and Saturdays Jan 8, 9, 15, 16, 22, and 23, 2027 (8:00 p.m.) at Bas Bleu Theatre verified via Acting Tipsy Theatre Co. site; separate runs at Vintage Theatre (Aurora) and Clocktower Cabaret (Denver).",
+      "ticket_or_info_url": "https://www.basbleu.org/bbtc-events"
     },
     {
       "title": "POTUS: Or, Behind Every Great Dumbass Are Seven Women Trying To Keep Him Alive",
@@ -2272,6 +2647,21 @@
       "ticket_or_info_url": "https://entcenterforthearts.org/Theatreworks"
     },
     {
+      "title": "Earth to Kenzie",
+      "presenting_company": "Pikes Peak Opera League (guest presentation)",
+      "venue": "First United Methodist Church",
+      "city": "Colorado Springs",
+      "genre": "Musical",
+      "start_date": "2027-02-03",
+      "end_date": "2027-02-03",
+      "date_status": "confirmed",
+      "synopsis": "45-minute family musical production following fifth grader Kenzie as she faces an unexpected turn in life and discovers courage, friendship, and the meaning of home.",
+      "synopsis_source_tier": "aggregator_or_press",
+      "synopsis_source_url": null,
+      "provenance_note": "Wed Feb 3, 2027 (2:00–4:00 p.m.) at First United Methodist Church (420 N Nevada Ave), presented by Pikes Peak Opera League.",
+      "ticket_or_info_url": null
+    },
+    {
       "title": "Locomotion",
       "presenting_company": "Peter Davison / Millibo Art Theatre (Kids First Series)",
       "venue": "Millibo Art Theatre (The MAT)",
@@ -2355,11 +2745,11 @@
       "start_date": "2027-02-27",
       "end_date": "2027-02-27",
       "date_status": "confirmed",
-      "synopsis": "Contemporary operatic adaptation of Mary Shelley's novel by composer Gregg Kallor presented by the Opera 2030 consortium.",
-      "synopsis_source_tier": "none_found",
-      "synopsis_source_url": null,
-      "provenance_note": "Feb 27, 2027 performance at First United Methodist Church verified via composer Gregg Kallor's performance listing.",
-      "ticket_or_info_url": null
+      "synopsis": "Colorado premiere and second-ever production of Gregg Kallor's contemporary English-language operatic adaptation of Mary Shelley's novel, conducted by Thomas Wilson and directed by Eapen Leubner.",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://artsongcolorado.org/",
+      "provenance_note": "Sat Feb 27, 2027 performance at First United Methodist Church verified via Art Song Colorado and composer Gregg Kallor listings.",
+      "ticket_or_info_url": "https://artsongcolorado.org/"
     },
     {
       "title": "The Thorn",
@@ -2420,6 +2810,21 @@
       "synopsis_source_url": null,
       "provenance_note": "Mar 11–21, 2027 verified via Millibo Art Theatre ThunderTix listing.",
       "ticket_or_info_url": "https://themat.org/"
+    },
+    {
+      "title": "Company",
+      "presenting_company": "UCCS Theatre Company (collegiate)",
+      "venue": "Ent Center for the Arts - Dusty Loo Bon Vivant Theatre",
+      "city": "Colorado Springs",
+      "genre": "Musical",
+      "start_date": "2027-03-11",
+      "end_date": "2027-03-21",
+      "date_status": "confirmed",
+      "synopsis": "Stephen Sondheim's landmark 1970 musical exploring the joys, confusion, and anxieties of modern relationships, directed by Kevin Landis and Solveig Olsen.",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://vapa.uccs.edu/",
+      "provenance_note": "Performances Thu–Sat 7:30 p.m. and Sun 4:00 p.m., Mar 11–21, 2027 verified on UCCS Visual & Performing Arts and Ent Center ticketing listings.",
+      "ticket_or_info_url": "https://vapa.uccs.edu/"
     },
     {
       "title": "Riverdance 30 – The New Generation",
@@ -2490,11 +2895,26 @@
       "start_date": "2027-04-10",
       "end_date": "2027-04-10",
       "date_status": "confirmed",
-      "synopsis": "60-minute operatic reimagining of Franz Schubert's 1823 song cycle Die schöne Müllerin with concept and lyrics by Victoria Erickson and arrangement/new English translation by Jodi Goble.",
-      "synopsis_source_tier": "none_found",
-      "synopsis_source_url": null,
+      "synopsis": "60-minute fully staged English-language operatic reimagining of Franz Schubert's 1823 song cycle Die schöne Müllerin with concept and lyrics by Victoria Erickson and arrangement/new English translation by Jodi Goble.",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://artsongcolorado.org/",
       "provenance_note": "Sat Apr 10, 2027 (7:00 p.m.) at First United Methodist Church verified via Art Song Colorado 2026–27 season page; separate Apr 11 Centennial date listed.",
-      "ticket_or_info_url": null
+      "ticket_or_info_url": "https://artsongcolorado.org/"
+    },
+    {
+      "title": "Seussical – Theatre for Young Audiences",
+      "presenting_company": "Academy of Community Theatre (ACT II) (guest rental)",
+      "venue": "Ent Center for the Arts",
+      "city": "Colorado Springs",
+      "genre": "Musical",
+      "start_date": "2027-04-15",
+      "end_date": "2027-04-19",
+      "date_status": "confirmed",
+      "synopsis": "85-minute musical adventure by Lynn Ahrens and Stephen Flaherty narrated by the Cat in the Hat, following Horton the Elephant as he protects Whoville and guards an abandoned egg.",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://act2colorado.net/",
+      "provenance_note": "Apr 15–19, 2027 (incl. school shows Apr 15, 16, 19 at 9:30 a.m. & 12:00 p.m.) verified on ACT II site; audition page separately noted through Apr 20.",
+      "ticket_or_info_url": "https://act2colorado.net/"
     },
     {
       "title": "Sweat",
@@ -2510,6 +2930,36 @@
       "synopsis_source_url": "https://entcenterforthearts.org/Theatreworks",
       "provenance_note": "Directed by Tasia A. Jones; Apr 15 – May 9, 2027 verified on Ent Center / Theatreworks schedule.",
       "ticket_or_info_url": "https://entcenterforthearts.org/Theatreworks"
+    },
+    {
+      "title": "INvisible Threads: A Weekend of Dance",
+      "presenting_company": "Ormao Dance Company & Colorado College Theatre & Dance Department",
+      "venue": "Colorado Springs Fine Arts Center - JiGaSa Theatre",
+      "city": "Colorado Springs",
+      "genre": "Dance/Other",
+      "start_date": "2027-04-23",
+      "end_date": "2027-04-25",
+      "date_status": "confirmed",
+      "synopsis": "Jointly produced weekend of dance and visual storytelling examining lineages, memory, and the unseen relationships connecting people across time and distance.",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://fac.coloradocollege.edu/",
+      "provenance_note": "Apr 23–25, 2027 co-production closing the FAC 2026–27 theatre season; retained as theatrical dance/visual storytelling.",
+      "ticket_or_info_url": "https://fac.coloradocollege.edu/"
+    },
+    {
+      "title": "The Bacchae 2.1",
+      "presenting_company": "UCCS Theatre Company (collegiate)",
+      "venue": "Ent Center for the Arts - The Osborne Theater",
+      "city": "Colorado Springs",
+      "genre": "Play",
+      "start_date": "2027-04-23",
+      "end_date": "2027-05-02",
+      "date_status": "confirmed",
+      "synopsis": "Charles Mee's modern adaptation of Euripides's Greek tragedy exploring conflicts between passion and reason, extreme factions, masculinity and femininity, and gender expression.",
+      "synopsis_source_tier": "host_page",
+      "synopsis_source_url": "https://vapa.uccs.edu/",
+      "provenance_note": "Directed by Kieran Gleason; Apr 23 – May 2, 2027 verified on UCCS Visual & Performing Arts events page.",
+      "ticket_or_info_url": "https://vapa.uccs.edu/"
     },
     {
       "title": "A Proposal of Murder: A Valentine's Special Event",
@@ -2554,11 +3004,6 @@
       "url": "https://www.squareproducttheatre.org"
     },
     {
-      "name": "Coal Creek Theater of Louisville",
-      "reason": "no verifiable info found",
-      "url": "http://www.cctlouisville.org"
-    },
-    {
       "name": "Theater Company of Lafayette",
       "reason": "season announced, dates missing",
       "url": "https://tclstage.org/"
@@ -2574,6 +3019,26 @@
       "url": "https://www.adamsmysteryplayhouse.com/"
     },
     {
+      "name": "Evergreen Players",
+      "reason": "no verifiable info found",
+      "url": "https://evergreenplayers.org/"
+    },
+    {
+      "name": "Bright Heart Stages",
+      "reason": "no verifiable info found",
+      "url": "https://brightheartstages.com/"
+    },
+    {
+      "name": "Athena Project",
+      "reason": "season announced, dates missing",
+      "url": "https://www.athenaprojectarts.org/"
+    },
+    {
+      "name": "Shifted Lens Theatre Company",
+      "reason": "no URL verified",
+      "url": null
+    },
+    {
       "name": "Benchmark Theatre",
       "reason": "no verifiable info found",
       "url": null
@@ -2586,11 +3051,6 @@
     {
       "name": "The Other Road Theater Project",
       "reason": "season announced, dates missing",
-      "url": null
-    },
-    {
-      "name": "Chaos Bloom Theater",
-      "reason": "no URL verified",
       "url": null
     },
     {
@@ -2620,6 +3080,20 @@
       "note": "Professional regional theater company at UCCS hosting a full five-show Equity season."
     },
     {
+      "name": "UCCS Theatre Company",
+      "type": "Company / Troupe",
+      "city": "Colorado Springs",
+      "primary_url": "https://vapa.uccs.edu/",
+      "note": "Collegiate theater program staging plays and musicals at the Ent Center for the Arts."
+    },
+    {
+      "name": "Academy of Community Theatre (ACT II)",
+      "type": "Company / Troupe",
+      "city": "Colorado Springs",
+      "primary_url": "https://act2colorado.net/",
+      "note": "Colorado Springs youth community theater producing mainstage musicals at Ent Center for the Arts."
+    },
+    {
       "name": "Pikes Peak Center",
       "type": "Venue",
       "city": "Colorado Springs",
@@ -2646,6 +3120,20 @@
       "city": "Colorado Springs",
       "primary_url": null,
       "note": "Nonprofit Southern Colorado opera company collaborating on staged operas in Colorado Springs and Denver metro."
+    },
+    {
+      "name": "Art Song Colorado",
+      "type": "Company / Troupe",
+      "city": "Denver / Centennial / Colorado Springs",
+      "primary_url": "https://artsongcolorado.org/",
+      "note": "Nonprofit vocal arts company co-producing staged chamber operas across Colorado Springs and Denver metro."
+    },
+    {
+      "name": "Pikes Peak Opera League",
+      "type": "Company / Troupe",
+      "city": "Colorado Springs",
+      "primary_url": null,
+      "note": "Vocal arts and opera support organization presenting educational and family musicals in Colorado Springs."
     },
     {
       "name": "First Company Theatre",
@@ -2697,6 +3185,48 @@
       "note": "Denver physical-theatre, clown, and devised performance company anchoring residencies at The Savoy and touring regionally."
     },
     {
+      "name": "Acting Tipsy Theatre Co.",
+      "type": "Company / Troupe",
+      "city": "Denver / Front Range",
+      "primary_url": null,
+      "note": "Touring adult interactive parody theater troupe performing at Bas Bleu, Vintage Theatre, and Clocktower Cabaret."
+    },
+    {
+      "name": "And Toto too Theatre Company",
+      "type": "Company / Troupe",
+      "city": "Denver / Aurora",
+      "primary_url": null,
+      "note": "21-year Denver company producing new works and staged readings exclusively by women playwrights."
+    },
+    {
+      "name": "Miscreant Theatre Collective",
+      "type": "Company / Troupe",
+      "city": "Aurora",
+      "primary_url": null,
+      "note": "Independent Aurora theater collective presenting contemporary plays at The People's Building."
+    },
+    {
+      "name": "Roaming Gnome Theatre",
+      "type": "Venue",
+      "city": "Aurora",
+      "primary_url": null,
+      "note": "Flexible Aurora performance space hosting staged readings and independent theater productions."
+    },
+    {
+      "name": "The Storyteller Theater",
+      "type": "Venue",
+      "city": "Aurora",
+      "primary_url": null,
+      "note": "New East Colfax theater space in Aurora hosting Shifted Lens, Bright Heart Stages, and The Other Road Theater Project."
+    },
+    {
+      "name": "Denver Children's Theatre / Mizel Arts and Culture Center",
+      "type": "Both (Venue & Company)",
+      "city": "Denver",
+      "primary_url": "https://www.jccdenver.org/",
+      "note": "Professional theater for young audiences and cultural arts hub in Denver touring to Lafayette."
+    },
+    {
       "name": "RISE Comedy",
       "type": "Both (Venue & Company)",
       "city": "Denver",
@@ -2707,8 +3237,15 @@
       "name": "Chaos Bloom Theater",
       "type": "Both (Venue & Company)",
       "city": "Denver",
+      "primary_url": "https://chaosbloom.com/",
+      "note": "Active long-form improv, sketch, storytelling, and clown performance theater on South Broadway in Denver."
+    },
+    {
+      "name": "idiot theatre / FREAKY WEEKY FEST",
+      "type": "Festival",
+      "city": "Denver",
       "primary_url": null,
-      "note": "Active long-form improv and clown performance theater on South Broadway in Denver."
+      "note": "Annual Denver clown and alt-comedy festival of new works hosted at Buntport Theater."
     },
     {
       "name": "Adams Mystery Playhouse",
@@ -2732,6 +3269,13 @@
       "note": "Annual open-access performing arts festival (8th annual edition scheduled June 2–6, 2027; applications open through Feb 1, 2027)."
     },
     {
+      "name": "Ovation West Performing Arts",
+      "type": "Company / Troupe",
+      "city": "Evergreen",
+      "primary_url": null,
+      "note": "Foothills performing arts company (Ovation West Theatre Company & Evergreen Chorale) staging musicals at Center Stage in Evergreen."
+    },
+    {
       "name": "StageDoor Theatre",
       "type": "Both (Venue & Company)",
       "city": "Conifer",
@@ -2751,6 +3295,13 @@
       "city": "Denver",
       "primary_url": "https://www.storiesonstage.org",
       "note": "Acclaimed Colorado literary performance and staged-reading company performing monthly at Su Teatro and Nomad Playhouse."
+    },
+    {
+      "name": "The Spark Theater Company",
+      "type": "Both (Venue & Company)",
+      "city": "Boulder",
+      "primary_url": null,
+      "note": "4,600 sq ft Boulder performing arts venue and mentorship theater company producing plays and musicals."
     },
     {
       "name": "CU Presents (University of Colorado Boulder)",
@@ -2791,7 +3342,7 @@
       "name": "Union Colony Civic Center",
       "type": "Venue",
       "city": "Greeley",
-      "primary_url": null,
+      "primary_url": "https://ucstars.com/",
       "note": "Northern Colorado performing arts center hosting national touring Broadway productions and local theater."
     },
     {
