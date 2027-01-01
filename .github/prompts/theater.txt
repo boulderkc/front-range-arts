@@ -1,8 +1,8 @@
-Use the Master Venue/Company Directory CSV appended below as the reference list of venues, companies, festivals, and URLs.
+Use theaters_directory.CSV appended below as the reference list of venues, companies, festivals, and URLs.
 
-Using only verified web sources (no guessed dates, no invented URLs), list upcoming plays, musicals, opera, cabaret, dance-theater, and immersive shows in the Denver metro area (Denver, Aurora, Arvada, Golden, Lakewood, Littleton, Lone Tree, Parker, Westminster, Louisville, Lafayette, Longmont, Boulder, Central City, Fort Collins, Brighton, Castle Rock, and Evergreen) for the following date range:
+Using only verified web sources (no guessed dates, no invented URLs), list upcoming plays, musicals, operas, cabarets, dance-theater, immersive shows, or anything in a similar live performance genre in the Denver metro area (Denver, Aurora, Arvada, Golden, Lakewood, Littleton, Lone Tree, Parker, Westminster, Louisville, Lafayette, Longmont, Boulder, Central City, Fort Collins, Brighton, Castle Rock, Evergreen, and other not mentioned towns in the greater Denver metropolitan area) for the following date range:
 
-Date range: {{START_DATE}} through {{END_DATE}} (rolling 90 days from today).
+Date range: {{START_DATE}} through {{END_DATE}} (rolling four months from today).
 
 Start from the entities in the attached CSV directory (plus any newly announced runs at them), and note any venue/troupe distinctions (e.g., resident company vs. guest rental).
 
