@@ -1,14 +1,32 @@
-Use theaters_directory.CSV appended below as the reference list of venues, companies, festivals, and URLs.
+You are updating a directory of live theater performances along the Front Range of Colorado, from Fort Collins through Colorado Springs.
 
-Using only verified web sources (no guessed dates, no invented URLs), list upcoming plays, musicals, operas, cabarets, dance-theater, immersive shows, or anything in a similar live performance genre in the Denver metro area (Denver, Aurora, Arvada, Golden, Lakewood, Littleton, Lone Tree, Parker, Westminster, Louisville, Lafayette, Longmont, Boulder, Central City, Fort Collins, Brighton, Castle Rock, Evergreen, and other not mentioned towns in the greater Denver metropolitan area) for the following date range:
+INPUTS (appended after these instructions)
+- "Master Venue/Company Directory (CSV)": the reference list of theaters, companies, festivals, and URLs.
+- "Current JSON": the most recent output. Use it as your schema and baseline.
+
+TASK
+Using only verified web sources (no guessed dates, no invented URLs), list upcoming plays, musicals, operas, cabarets, improv/sketch, dance-theater, immersive shows, theater festivals, and anything in a similar live theater genre for the following date range:
 
 Date range: {{START_DATE}} through {{END_DATE}} (rolling four months from today).
 
-Start from the entities in the attached CSV directory (plus any newly announced runs at them), and note any venue/troupe distinctions (e.g., resident company vs. guest rental).
+SCOPE
+1. Cover every entity in the CSV, regardless of its General Area (Denver metro, Boulder County, Fort Collins, Colorado Springs, etc.). Also include newly announced runs by those entities at other venues, and note venue/troupe distinctions (e.g., resident company vs. guest rental).
+2. Include theater festivals and play-development events (e.g., Denver Fringe, Colorado New Play Summit, Colorado Shakespeare Festival). Do NOT include general community or cultural festivals (chalk art, street fairs, food or church festivals) or music festivals.
+3. Exclude music-only venues and movie-only theaters. For multi-use venues (e.g., the Dairy Arts Center, Pikes Peak Center, Ent Center), include only theater, opera, cabaret, improv, and dance-theater events. Exclude concerts, film screenings, and stand-alone ballet or modern dance concerts by dance companies, which belong on a separate dance page. Keep theatrical dance productions and dance-theater.
+4. If you find a clearly relevant live theater venue, company, or festival along the Front Range that is NOT in the CSV, include its shows AND add it to "suggested_additions" (see below).
+5. Some CSV rows have a blank Primary URL. You may search for the entity's official site, but do not guess a URL. If you cannot verify one, say so in "watchlist".
 
-Return ONLY a valid JSON object matching the top-level keys of the current JSON provided below (`meta`, `shows`, and `watchlist` if present). Update `meta.updated` to {{START_DATE}}, and keep any venues with announced seasons but missing exact dates in `watchlist`.
+OUTPUT
+Return ONLY a valid JSON object with the top-level keys of the Current JSON (`meta`, `shows`, and `watchlist` if present), plus `suggested_additions`. No markdown, no commentary. Set `meta.updated` to {{START_DATE}}. If `meta` has a region or coverage field, set it to "Denver metro, Boulder, Fort Collins, and Colorado Springs".
 
-Inside the `shows` array, every show object must use this schema:
+- `watchlist`: an array of entities that fit one of these cases. For each, include name, reason ("season announced, dates missing" | "no verifiable info found" | "no URL verified"), and the URL if one exists.
+  - They have an announced season but no exact dates.
+  - They are in the CSV and you could not find or verify any information about them.
+  - They are in the CSV and have no verified URL.
+- `suggested_additions`: an array of entities not in the CSV. For each: name, type ("Venue" | "Company / Troupe" | "Both (Venue & Company)" | "Festival"), city, primary_url (verified or null), and a short note on why it fits. Use an empty array if there are none.
+
+SHOW SCHEMA
+Every object in the `shows` array must use this schema:
 - title: string
 - presenting_company: string
 - venue: string
@@ -20,11 +38,13 @@ Inside the `shows` array, every show object must use this schema:
 - synopsis: 1-2 sentence description (plain, factual)
 - synopsis_source_tier: "host_page" | "external_production" | "aggregator_or_press" | "none_found"
 - synopsis_source_url: exact URL that supplied the synopsis (or null)
-- provenance_note: brief note if synopsis came from a prior run, script/licensing page, or premiere announcement (e.g., "From prior regional run; verify local framing" or "World premiere; no plot summary verified")
+- provenance_note: brief note if the synopsis came from a prior run, script/licensing page, or premiere announcement (e.g., "From prior regional run; verify local framing" or "World premiere; no plot summary verified")
 - ticket_or_info_url: exact URL (or null)
 
-Rules:
+RULES
 1. Prefer the hosting theater or troupe's own show page for both dates and synopses ("host_page").
-2. If the host page lacks a synopsis, you may pull one from a prior production, tour/Broadway listing, licensing page, or press review—mark it "external_production" or "aggregator_or_press" and include its exact URL.
-3. Never use a theater's homepage as synopsis_source_url unless the synopsis actually appears there; if none exists, set synopsis_source_tier to "none_found" and explain why in provenance_note.
-4. Omit shows that close on or before start of date range unless they have a separate return engagement in the window.
+2. If the host page lacks a synopsis, you may pull one from a prior production, tour/Broadway listing, licensing page, or press review. Mark it "external_production" or "aggregator_or_press" and include its exact URL.
+3. Never use a theater's homepage as synopsis_source_url unless the synopsis actually appears there. If none exists, set synopsis_source_tier to "none_found" and explain why in provenance_note.
+4. Omit shows that close on or before the start of the date range unless they have a separate return engagement in the window.
+5. Never invent URLs, dates, or synopses. Use null when something cannot be verified.
+6. Do not list the same production twice. If it runs at multiple venues, make one entry per venue.
