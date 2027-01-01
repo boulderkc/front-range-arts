@@ -34,7 +34,7 @@ url = (
 if not url.startswith("https://"):
     raise ValueError(f"Invalid Gemini API URL scheme: {url!r}")
 today = date.today()
-end_date = today + timedelta(days=90)
+end_date = today + timedelta(days=120)
 
 prompt_path = f".github/prompts/{CATEGORY}.txt"
 with open(prompt_path, "r", encoding="utf-8") as f:
