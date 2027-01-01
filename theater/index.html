@@ -293,25 +293,22 @@
       </section>
 
       <!-- Season / Off-Window & Pending Box-Office Watchlist -->
-      <section
-        aria-label="Season / Off-Window Note & Pending Direct Box-Office Check"
-        class="rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-6"
-      >
-        <div class="flex flex-col gap-2 border-b border-line pb-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-              Season / Off-Window Note &amp; Pending Direct Box-Office Check
-            </p>
-            <h2 class="font-serif text-2xl font-semibold text-ink">
-              Out-of-Window Festivals &amp; Watchlist Venues
-            </h2>
-          </div>
-          <p class="text-xs text-muted">
-            No verified performances inside Dec 27, 2026 – Mar 27, 2027 in this pass.
+    <section id="watchlist" class="mt-10">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wide text-accent">Keep an eye on</p>
+          <h2 class="mt-1 font-serif text-2xl font-semibold text-ink">Theater Watchlist</h2>
+          <p class="mt-1 text-sm text-muted">
+            The reason each theater is on the watchlist is shown below.
           </p>
         </div>
-        <div id="watchlist-grid" class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
-      </section>
+      </div>
+      <div
+        id="watchlist-grid"
+        class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
+        aria-live="polite"
+      ></div>
+    </section>
     </main>
   </div>
 
@@ -577,43 +574,29 @@
     function renderWatchlist() {
       const q = state.search.trim().toLowerCase();
       if (!els.watchlistGrid) return;
-
-      const items = WATCHLIST_VENUES.filter((item) => {
-        if (state.region !== 'ALL' && item.city !== state.region) return false;
-        if (!q) return true;
-        return [item.title, item.presenting_company, item.venue, item.city, item.window_note, item.provenance_note]
-          .join(' ')
-          .toLowerCase()
-          .includes(q);
-      });
-
+    
+      const items = WATCHLIST_VENUES.filter((item) =>
+        [item.name, item.reason].join(' ').toLowerCase().includes(q)
+      );
+    
       if (items.length === 0) {
         els.watchlistGrid.innerHTML =
-          '<p class="col-span-full text-sm text-muted">No off-window or pending venues match the selected region/search.</p>';
+          '<p class="col-span-full text-sm text-muted">No watchlist entries match your search.</p>';
         return;
       }
-
+    
       els.watchlistGrid.innerHTML = items
         .map(
           (item) => `
-            <article class="flex flex-col justify-between rounded-xl border border-line bg-paper p-4">
-              <div>
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-xs font-semibold text-ink">${escapeHtml(item.city)}</span>
-                  <span class="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-900 ring-1 ring-inset ring-amber-600/25">
-                    ${escapeHtml(item.status_label)}
-                  </span>
-                </div>
-                <h3 class="mt-2 font-serif text-lg font-semibold text-ink">${escapeHtml(item.title)}</h3>
-                <p class="text-xs font-medium text-zinc-700">${escapeHtml(item.presenting_company)} · ${escapeHtml(item.venue)}</p>
-                <p class="mt-2 text-xs font-medium text-ink">${escapeHtml(item.window_note)}</p>
-                <p class="mt-1.5 text-xs leading-relaxed text-muted">${escapeHtml(item.provenance_note)}</p>
-              </div>
-              <div class="mt-3 pt-2 border-t border-line">
+            <article class="rounded-xl border border-line bg-paper p-4">
+              <h3 class="font-serif text-lg font-semibold text-ink">${escapeHtml(item.name)}</h3>
+              <p class="mt-2 text-sm text-muted">${escapeHtml(item.reason)}</p>
+              <div class="mt-3 border-t border-line pt-3">
                 ${
                   item.url
-                    ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">Official Page ↗</a>`
-                    : '<span class="text-xs text-muted">Pending direct box-office URL</span>'
+                    ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"
+                         class="text-xs font-semibold text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">Official Page ↗</a>`
+                    : '<span class="text-xs text-muted">No verified URL</span>'
                 }
               </div>
             </article>
@@ -621,7 +604,7 @@
         )
         .join('');
     }
-
+    
     function render() {
       populateRegions();
       renderWatchlist();
