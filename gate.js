@@ -8,11 +8,17 @@
   if (entry === PASS) {
     sessionStorage.setItem(STORAGE_KEY, '1');
   } else {
-    document.documentElement.innerHTML =
-      '<div style="font-family:system-ui,sans-serif;max-width:480px;margin:4rem auto;padding:0 1rem;color:#18181b;">' +
+    document.open();
+    document.write(
+      '<!DOCTYPE html>' +
+      '<html lang="en">' +
+      '<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Access denied</title></head>' +
+      '<body style="font-family:system-ui,sans-serif;max-width:480px;margin:4rem auto;padding:0 1rem;color:#18181b;">' +
       '<h2>Access denied</h2>' +
       '<p>Refresh the page to try again.</p>' +
-      '</div>';
-    throw new Error('Unauthorized');
+      '</body>' +
+      '</html>'
+    );
+    document.close();
   }
 })();
