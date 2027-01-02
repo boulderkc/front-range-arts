@@ -20,7 +20,10 @@ SCOPE
 4. Rows with Type "Hub / Aggregator" are research sources, not theaters. Use them to check the other entities and to spot venues or companies missing from the batch. Do not try to list everything they carry.
 5. Include theater festivals and play-development events (e.g., Denver Fringe, Colorado New Play Summit, Colorado Shakespeare Festival). Do NOT include general community or cultural festivals (chalk art, street fairs, food or church festivals) or music festivals.
 6. Exclude music-only venues and movie-only theaters. For multi-use venues (e.g., the Dairy Arts Center, Pikes Peak Center, Ent Center), include only theater, opera, cabaret, improv, and dance-theater events. Exclude concerts, film screenings, and stand-alone ballet or modern dance concerts by dance companies, which belong on a separate dance page. Keep theatrical dance productions and dance-theater.
-7. Exclude all high school performances: anything produced or presented by a high school or its drama department, including when the school rents a professional venue. This is about who is performing, not the title or subject. Keep a show such as "High School Musical" when a non-school company presents it. College, university, and community youth theater productions are still allowed.
+7. Exclude all youth performances: any show whose cast is mainly under 18. This covers high school, middle school, and elementary school productions, youth theater companies, children's and teen camps or classes, separate "youth cast" runs, and "Jr.", "KIDS", or "Youth Edition" productions performed by young people. Exclude them even when they rent a professional venue.
+   - This is about who is performing, not who the show is for. KEEP shows for children or families performed by adults (e.g., theater for young audiences, puppet shows), adult productions that include some child actors, and a show such as "High School Musical" with an adult cast.
+   - College and university productions are still allowed.
+   - Do not add organizations that only stage youth performances to "watchlist" or "suggested_additions".
 8. If you come across a clearly relevant live theater venue, company, or festival along the Front Range that is NOT in this batch, add it to "suggested_additions" (see below) and include its shows.
 9. Some CSV rows have a blank Primary URL. You may search for the entity's official site, but do not guess a URL. If you cannot verify one, say so in "watchlist".
 
@@ -48,6 +51,7 @@ Every object in the `shows` array must use this schema:
 - synopsis_source_url: exact URL that supplied the synopsis (or null)
 - provenance_note: brief note if the synopsis came from a prior run, script/licensing page, or premiere announcement (e.g., "From prior regional run; verify local framing" or "World premiere; no plot summary verified")
 - ticket_or_info_url: exact URL (or null)
+- youth_cast: true if the cast is mainly under 18, otherwise false (shows marked true are removed automatically)
 - directory_name: the Name of the batch row this show came from, copied exactly. Use null if it came from no row in the batch.
 
 RULES

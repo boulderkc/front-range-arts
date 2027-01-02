@@ -1,7 +1,7 @@
 """Refresh a slate JSON file with Gemini, one small batch of directory rows at a time.
 
 Gemini does the research. This script does the bookkeeping: splitting the CSV,
-retrying, merging, removing duplicates, excluding high school shows, and
+retrying, merging, removing duplicates, excluding youth shows, and
 stamping date_added.
 """
 from datetime import date, timedelta
@@ -165,13 +165,18 @@ def clean_shows(shows):
     return cleaned
 
 
-def is_high_school(show):
-    # Checks who is presenting, so "High School Musical" by a regular company is kept.
+def is_youth_show(show):
+    """True for shows performed by minors. Adult casts performing FOR children are kept."""
+    if show.get("youth_cast") is True:
+        return True
     company = str(show.get("presenting_company") or "")
     title = str(show.get("title") or "")
+    # "High School Musical" by a regular company is kept.
     return bool(
-        re.search(r"\bhigh\s*school\b", company, re.I)
-        or re.search(r"\bhigh\s*school\s+(presents|theat|drama)", title, re.I)
+        re.search(r"\b(high|middle|elementary)\s+school\b", company, re.I)
+        or re.search(r"\b(high|middle|elementary)\s+school\s+(presents|theat|drama)", title, re.I)
+        or re.search(r"(?<!for )\byouth\b", company, re.I)
+        or re.search(r"\byouth (cast|production|edition)\b|\b(teen|school) edition\b", title, re.I)
     )
 
 
@@ -373,7 +378,7 @@ def main():
         fields, rows = read_directory(csv_path)
 
     old_shows = clean_shows(current.get("shows"))
-    baseline = [s for s in old_shows if not has_ended(s, today) and not is_high_school(s)]
+    baseline = [s for s in old_shows if not has_ended(s, today) and not is_youth_show(s)]
     previous = old_shows + clean_shows(current.get("dropped_shows"))
     batches = make_batches(rows, baseline, batch_size)
 
@@ -414,7 +419,7 @@ def main():
     if len(failed) * 2 > len(batches):
         raise RuntimeError(f"{len(failed)} of {len(batches)} batches failed; {path} left unchanged.")
 
-    eligible = [s for s in found if not has_ended(s, today) and not is_high_school(s)]
+    eligible = [s for s in found if not has_ended(s, today) and not is_youth_show(s)]
     shows = dedupe(eligible)
     if not shows:
         raise ValueError(f"No shows found; {path} left unchanged.")
@@ -424,14 +429,15 @@ def main():
             f"(below {min_keep_ratio:.0%} threshold)."
         )
 
+    for show in shows:
+        show.pop("youth_cast", None)  # only needed for filtering
     added = stamp_dates(shows, previous, today)
     shows.sort(key=lambda s: (s["start_date"] or "9999", s["title"]))
     shows.sort(key=lambda s: s["date_added"], reverse=True)
 
-    known = {" ".join(words(r["Name"])) for r in rows}
     suggestions = [
         s for s in unique_by_name((current.get("suggested_additions") or []) + suggestions)
-        if " ".join(words(s["name"])) not in known
+        if not any(same_place(s["name"], r["Name"]) for r in rows)
     ]
     output = {
         "meta": {
@@ -452,7 +458,7 @@ def main():
     print(
         f"Updated {path}: {len(old_shows)} -> {len(shows)} shows ({added} new, "
         f"{len(eligible) - len(shows)} duplicates merged, "
-        f"{len(found) - len(eligible)} ended or high school removed), "
+        f"{len(found) - len(eligible)} ended or youth removed), "
         f"{len(output['watchlist'])} watchlist, {len(suggestions)} suggested additions, "
         f"{len(failed)} failed batches."
     )
