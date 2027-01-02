@@ -1,37 +1,50 @@
 You are updating a directory of live theater performances along the Front Range of Colorado, from Fort Collins through Colorado Springs.
 
 INPUTS (appended after these instructions)
-- "Master Venue/Company Directory (CSV)": the reference list of theaters, companies, festivals, and URLs.
-- "Current JSON": the most recent output. Use it as your schema and baseline.
+- "Directory Batch (CSV)": a small slice of a larger list of theaters, companies, festivals, and URLs. Other slices are handled separately.
+- "Existing Shows (JSON)": shows already on the slate for this slice. This may be empty.
 
 TASK
-Using only verified web sources (no guessed dates, no invented URLs), list upcoming plays, musicals, operas, cabarets, improv/sketch, dance-theater, immersive shows, theater festivals, and anything in a similar live theater genre for the following date range:
+Using only verified web sources (no guessed dates, no invented URLs), list upcoming plays, musicals, operas, cabarets, improv/sketch, immersive shows, theater festivals, and anything in a similar live theater genre for the following date range:
 
 Date range: {{START_DATE}} through {{END_DATE}} (rolling four months from today).
 
+Research every row in the Directory Batch individually. Do not skip or rush the later rows.
+
 SCOPE
-1. Cover every entity in the CSV, regardless of its General Area (Denver metro, Boulder County, Fort Collins, Colorado Springs, etc.). Also include newly announced runs by those entities at other venues, and note venue/troupe distinctions (e.g., resident company vs. guest rental).
-2. Include theater festivals and play-development events (e.g., Denver Fringe, Colorado New Play Summit, Colorado Shakespeare Festival). Do NOT include general community or cultural festivals (chalk art, street fairs, food or church festivals) or music festivals.
-3. Exclude music-only venues and movie-only theaters. For multi-use venues (e.g., the Dairy Arts Center, Pikes Peak Center, Ent Center), include only theater, opera, cabaret, improv, and dance-theater events. Exclude concerts, film screenings, and stand-alone ballet or modern dance concerts by dance companies, which belong on a separate dance page. Keep theatrical dance productions and dance-theater.
-4. If you find a clearly relevant live theater venue, company, or festival along the Front Range that is NOT in the CSV, include its shows AND add it to "suggested_additions" (see below).
-5. Some CSV rows have a blank Primary URL. You may search for the entity's official site, but do not guess a URL. If you cannot verify one, say so in "watchlist".
+1. Cover every entity in the batch, regardless of its General Area (Denver metro, Boulder County, Fort Collins, Colorado Springs, etc.):
+   - For a venue, list every qualifying show staged there, including shows by guest companies.
+   - For a company or troupe, list every show it presents along the Front Range, wherever it is staged, even if the host venue is not in this batch.
+2. `venue` is always the place where the show is actually performed, never the company's usual home. For example, a Central City Opera show staged at Lone Tree Arts Center has venue "Lone Tree Arts Center" and presenting_company "Central City Opera". Note the venue/troupe distinction in presenting_company (e.g., resident company vs. guest rental).
+3. Re-check every show in Existing Shows, even one that matches no row in the batch. Return it with any corrections. Keep its title, venue, and presenting_company wording unless it is wrong. Leave it out only if it is cancelled, has ended, or does not fit this scope.
+4. Rows with Type "Hub / Aggregator" are research sources, not theaters. Use them to check the other entities and to spot venues or companies missing from the batch. Do not try to list everything they carry.
+5. Include theater festivals and play-development events (e.g., Denver Fringe, Colorado New Play Summit, Colorado Shakespeare Festival). Do NOT include general community or cultural festivals (chalk art, street fairs, food or church festivals) or music festivals.
+6. Exclude music-only venues and movie-only theaters. For multi-use venues (e.g., the Dairy Arts Center, Pikes Peak Center, Ent Center), include only theater, opera, cabaret, and improv events. Exclude concerts and film screenings.
+   - Exclude all ballet and other dance-led shows, which belong on a separate dance page. This covers full-length story ballets (e.g., The Nutcracker, or a ballet of Romeo and Juliet), contemporary dance, dance-theater by dance companies, and dance spectacles (e.g., Riverdance, Shen Yun).
+   - KEEP musicals, plays, operas, and cabarets that include dancing, plus circus, puppetry, and physical theater. A play staged at a dance company's building is still a play.
+7. Exclude all youth performances: any show whose cast is mainly under 18. This covers high school, middle school, and elementary school productions, youth theater companies, children's and teen camps or classes, separate "youth cast" runs, and "Jr.", "KIDS", or "Youth Edition" productions performed by young people. Exclude them even when they rent a professional venue.
+   - This is about who is performing, not who the show is for. KEEP shows for children or families performed by adults (e.g., theater for young audiences, puppet shows), adult productions that include some child actors, and a show such as "High School Musical" with an adult cast.
+   - College and university productions are still allowed.
+   - Do not add organizations that only stage youth performances to "watchlist" or "suggested_additions".
+8. If you come across a clearly relevant live theater venue, company, or festival along the Front Range that is NOT in this batch, add it to "suggested_additions" (see below) and include its shows.
+9. Some CSV rows have a blank Primary URL. You may search for the entity's official site, but do not guess a URL. If you cannot verify one, say so in "watchlist".
 
 OUTPUT
-Return ONLY a valid JSON object with the top-level keys of the Current JSON (`meta`, `shows`, and `watchlist` if present), plus `suggested_additions`. No markdown, no commentary. Set `meta.updated` to {{START_DATE}}. If `meta` has a region or coverage field, set it to "Denver metro, Boulder, Fort Collins, and Colorado Springs".
+Return ONLY a valid JSON object with exactly these top-level keys: `shows`, `watchlist`, `suggested_additions`. No markdown, no commentary. Use an empty array for any key with no entries.
 
-- `watchlist`: an array of entities that fit one of these cases. For each, include name, reason ("season announced, dates missing" | "no verifiable info found" | "no URL verified"), and the URL if one exists.
+- `watchlist`: an array of entities from this batch that fit one of these cases. For each, include name, reason ("season announced, dates missing" | "no verifiable info found" | "no URL verified"), and url (or null).
   - They have an announced season but no exact dates.
-  - They are in the CSV and you could not find or verify any information about them.
-  - They are in the CSV and have no verified URL.
-- `suggested_additions`: an array of entities not in the CSV. For each: name, type ("Venue" | "Company / Troupe" | "Both (Venue & Company)" | "Festival"), city, primary_url (verified or null), and a short note on why it fits. Use an empty array if there are none.
+  - You could not find or verify any information about them.
+  - They have no verified URL.
+- `suggested_additions`: an array of entities not in this batch. For each: name, type ("Venue" | "Company / Troupe" | "Both (Venue & Company)" | "Festival"), city, primary_url (verified or null), and a short note on why it fits.
 
 SHOW SCHEMA
 Every object in the `shows` array must use this schema:
 - title: string
 - presenting_company: string
 - venue: string
-- city: string
-- genre: "Play" | "Musical" | "Opera" | "Cabaret" | "Immersive" | "Dance/Other"
+- city: string (where the venue is)
+- genre: "Play" | "Musical" | "Opera" | "Cabaret" | "Immersive" | "Dance/Other" (use "Dance/Other" for circus, puppetry, physical theater, and anything that fits no other genre)
 - start_date: "YYYY-MM-DD" or null
 - end_date: "YYYY-MM-DD" or null
 - date_status: "confirmed" | "partial" | "tba"
@@ -40,6 +53,9 @@ Every object in the `shows` array must use this schema:
 - synopsis_source_url: exact URL that supplied the synopsis (or null)
 - provenance_note: brief note if the synopsis came from a prior run, script/licensing page, or premiere announcement (e.g., "From prior regional run; verify local framing" or "World premiere; no plot summary verified")
 - ticket_or_info_url: exact URL (or null)
+- youth_cast: true if the cast is mainly under 18, otherwise false (shows marked true are removed automatically)
+- dance_show: true if the show is ballet or otherwise dance-led, otherwise false (shows marked true are removed automatically)
+- directory_name: the Name of the batch row this show came from, copied exactly. Use null if it came from no row in the batch.
 
 RULES
 1. Prefer the hosting theater or troupe's own show page for both dates and synopses ("host_page").

@@ -476,6 +476,22 @@
       return start || 'TBA';
     }
 
+    function formatDateAdded(value) {
+      const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value || '');
+      if (!match) return '';
+      // Build a local date so the day does not shift by time zone.
+      return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+        .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    // Most recently added first; shows added the same day are ordered by opening date.
+    function compareByDateAdded(a, b) {
+      return (
+        (b.date_added || '').localeCompare(a.date_added || '') ||
+        (a.start_date || '9999').localeCompare(b.start_date || '9999')
+      );
+    }
+
     function populateRegions() {
       const preferredOrder = [
         'Denver', 'Arvada', 'Aurora', 'Golden', 'Lakewood', 'Littleton',
@@ -568,7 +584,7 @@
           .join(' ')
           .toLowerCase()
           .includes(q);
-      });
+      }).sort(compareByDateAdded);
     }
 
     function renderWatchlist() {
@@ -709,6 +725,11 @@
                 <div class="mt-3 inline-flex items-center rounded-lg bg-paper px-2.5 py-1 text-xs font-medium text-ink">
                   ${escapeHtml(dateText)}
                 </div>
+                ${
+                  show.date_added
+                    ? `<p class="mt-2 text-xs text-muted">Date added: <span class="font-medium text-ink">${escapeHtml(formatDateAdded(show.date_added))}</span></p>`
+                    : ''
+                }
 
                 <p class="mt-3.5 text-sm leading-relaxed text-zinc-700">
                   ${escapeHtml(show.synopsis)}
