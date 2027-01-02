@@ -1,7 +1,7 @@
 """Refresh a slate JSON file with Gemini, one small batch of directory rows at a time.
 
 Gemini does the research. This script does the bookkeeping: splitting the CSV,
-retrying, merging, removing duplicates, excluding youth and dance shows, and
+retrying, merging, removing duplicates, excluding youth, kids, and dance shows, and
 stamping date_added.
 """
 from datetime import date, timedelta
@@ -72,6 +72,10 @@ def same_title(a, b):
     for short, full in ((wa, b), (wb, a)):
         if ":" in str(full) and words(str(full).split(":")[0], drop_parens=False) == short:
             return True  # "Title" vs "Title: Subtitle"
+    # Reordered: "Magic Tree House: A Big Day" vs "A Big Day: A Magic Tree House Adventure".
+    sa, sb = set(wa), set(wb)
+    if min(len(sa), len(sb)) >= 4 and (sa <= sb or sb <= sa) and len(sa ^ sb) <= 1:
+        return True
     return difflib.SequenceMatcher(None, " ".join(wa), " ".join(wb)).ratio() >= 0.92
 
 
@@ -96,10 +100,15 @@ def days_apart(a, b):
 
 
 def is_duplicate(a, b):
+    if not same_title(a["title"], b["title"]) or days_apart(a, b) > 0:
+        return False
+    if same_place(a["venue"], b["venue"]):
+        return True
+    # Same company, city, and exact dates: one venue listed under two names.
     return (
-        same_title(a["title"], b["title"])
-        and same_place(a["venue"], b["venue"])
-        and days_apart(a, b) == 0
+        bool(a.get("start_date") and a.get("city"))
+        and all(a.get(k) == b.get(k) for k in ("start_date", "end_date", "city"))
+        and same_place(a.get("presenting_company"), b.get("presenting_company"))
     )
 
 
@@ -166,7 +175,7 @@ def clean_shows(shows):
 
 
 def is_youth_show(show):
-    """True for shows performed by minors. Adult casts performing FOR children are kept."""
+    """True for shows performed by minors."""
     if show.get("youth_cast") is True:
         return True
     company = str(show.get("presenting_company") or "")
@@ -180,6 +189,18 @@ def is_youth_show(show):
     )
 
 
+def is_kids_show(show):
+    """True for shows made mainly for children, whoever performs them."""
+    if show.get("kids_show") is True:
+        return True
+    names = f"{show.get('presenting_company') or ''} {show.get('title') or ''}"
+    return bool(re.search(
+        r"\b(kids['\u2019]? (matinee|first)|student matinee|(theatre|theater) for young audiences"
+        r"|children['\u2019]?s (theatre|theater))\b",
+        names, re.I,
+    ))
+
+
 def is_dance_show(show):
     """True for ballet and other dance-led shows, which belong on the dance page."""
     if show.get("dance_show") is True:
@@ -189,7 +210,9 @@ def is_dance_show(show):
 
 
 def is_excluded(show, category):
-    return category == "theater" and (is_youth_show(show) or is_dance_show(show))
+    return category == "theater" and (
+        is_youth_show(show) or is_kids_show(show) or is_dance_show(show)
+    )
 
 
 def has_ended(show, today):
@@ -442,7 +465,8 @@ def main():
         )
 
     for show in shows:
-        show.pop("youth_cast", None)  # these two are only needed for filtering
+        show.pop("youth_cast", None)  # these are only needed for filtering
+        show.pop("kids_show", None)
         show.pop("dance_show", None)
     added = stamp_dates(shows, previous, today)
     shows.sort(key=lambda s: (s["start_date"] or "9999", s["title"]))
@@ -471,7 +495,7 @@ def main():
     print(
         f"Updated {path}: {len(old_shows)} -> {len(shows)} shows ({added} new, "
         f"{len(eligible) - len(shows)} duplicates merged, "
-        f"{len(found) - len(eligible)} ended, youth, or dance removed), "
+        f"{len(found) - len(eligible)} ended, youth, kids, or dance removed), "
         f"{len(output['watchlist'])} watchlist, {len(suggestions)} suggested additions, "
         f"{len(failed)} failed batches."
     )

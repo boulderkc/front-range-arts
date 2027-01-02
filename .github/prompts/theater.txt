@@ -22,10 +22,12 @@ SCOPE
 6. Exclude music-only venues and movie-only theaters. For multi-use venues (e.g., the Dairy Arts Center, Pikes Peak Center, Ent Center), include only theater, opera, cabaret, and improv events. Exclude concerts and film screenings.
    - Exclude all ballet and other dance-led shows, which belong on a separate dance page. This covers full-length story ballets (e.g., The Nutcracker, or a ballet of Romeo and Juliet), contemporary dance, dance-theater by dance companies, and dance spectacles (e.g., Riverdance, Shen Yun).
    - KEEP musicals, plays, operas, and cabarets that include dancing, plus circus, puppetry, and physical theater. A play staged at a dance company's building is still a play.
-7. Exclude all youth performances: any show whose cast is mainly under 18. This covers high school, middle school, and elementary school productions, youth theater companies, children's and teen camps or classes, separate "youth cast" runs, and "Jr.", "KIDS", or "Youth Edition" productions performed by young people. Exclude them even when they rent a professional venue.
-   - This is about who is performing, not who the show is for. KEEP shows for children or families performed by adults (e.g., theater for young audiences, puppet shows), adult productions that include some child actors, and a show such as "High School Musical" with an adult cast.
-   - College and university productions are still allowed.
-   - Do not add organizations that only stage youth performances to "watchlist" or "suggested_additions".
+7. Exclude all shows performed BY young people and all shows made FOR children:
+   - By young people: any show whose cast is mainly under 18. This covers high school, middle school, and elementary school productions, youth theater companies, children's and teen camps or classes, separate "youth cast" or "teen cast" runs, and "Jr.", "KIDS", or "Youth Edition" productions.
+   - For children: any show aimed mainly at children or school groups, even when professional adults perform it. This covers theater for young audiences (TYA), children's theater companies, kids' matinees, student matinees, picture-book adaptations (e.g., Pete the Cat, The Gruffalo, The Snowy Day), and children's puppet shows.
+   - KEEP shows for a general or adult audience that families may also attend (e.g., Annie, Shrek, The Addams Family), including adult productions with some child actors, mixed-age casts that are not mainly under 18, and puppetry for adults.
+   - KEEP college and university productions, unless they are made for children.
+   - Do not add organizations that only stage performances by or for children to "watchlist" or "suggested_additions".
 8. If you come across a clearly relevant live theater venue, company, or festival along the Front Range that is NOT in this batch, add it to "suggested_additions" (see below) and include its shows.
 9. Some CSV rows have a blank Primary URL. You may search for the entity's official site, but do not guess a URL. If you cannot verify one, say so in "watchlist".
 
@@ -54,6 +56,7 @@ Every object in the `shows` array must use this schema:
 - provenance_note: brief note if the synopsis came from a prior run, script/licensing page, or premiere announcement (e.g., "From prior regional run; verify local framing" or "World premiere; no plot summary verified")
 - ticket_or_info_url: exact URL (or null)
 - youth_cast: true if the cast is mainly under 18, otherwise false (shows marked true are removed automatically)
+- kids_show: true if the show is aimed mainly at children or school groups, otherwise false (shows marked true are removed automatically)
 - dance_show: true if the show is ballet or otherwise dance-led, otherwise false (shows marked true are removed automatically)
 - directory_name: the Name of the batch row this show came from, copied exactly. Use null if it came from no row in the batch.
 
