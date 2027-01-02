@@ -1,4 +1,12 @@
+"""Refresh a slate JSON file with Gemini, one small batch of directory rows at a time.
+
+Gemini does the research. This script does the bookkeeping: splitting the CSV,
+retrying, merging, removing duplicates, excluding high school shows, and
+stamping date_added.
+"""
 from datetime import date, timedelta
+import csv
+import difflib
 import json
 import os
 import re
@@ -6,9 +14,6 @@ import sys
 import time
 import urllib.error
 import urllib.request
-
-CATEGORY = os.environ["CATEGORY"]
-API_KEY = os.environ["GEMINI_API_KEY"].strip()
 
 TARGETS = {
     "theater": "theater/shows_data.json",
@@ -25,69 +30,238 @@ DIRECTORIES = {
     # "annual": "directories/annual_directory.csv",
 }
 
-MAX_OUTPUT_TOKENS = int(os.environ.get("GEMINI_MAX_OUTPUT_TOKENS", "65536"))
-MIN_KEEP_RATIO = float(os.environ.get("MIN_SHOWS_KEEP_RATIO", "0.4"))
-MAX_ATTEMPTS = 3
-
-path = TARGETS[CATEGORY]
-if not os.path.exists(path):
-    print(f"Skipping {path} (file does not exist yet).")
-    sys.exit(0)
-
-with open(path, "r", encoding="utf-8") as f:
-    current_data = json.load(f)
-
-model = os.environ.get("GEMINI_MODEL", "gemini-helium").strip().strip("[]\"'")
-url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-if not url.startswith("https://"):
-    raise ValueError(f"Invalid Gemini API URL scheme: {url!r}")
-
-today = date.today()
-end_date = today + timedelta(days=120)
-
-with open(f".github/prompts/{CATEGORY}.txt", "r", encoding="utf-8") as f:
-    instructions = f.read()
-
-instructions = (
-    instructions
-    .replace("{{START_DATE}}", today.isoformat())
-    .replace("{{END_DATE}}", end_date.isoformat())
-)
-
-directory_text = ""
-csv_path = DIRECTORIES.get(CATEGORY)
-if csv_path and os.path.exists(csv_path):
-    with open(csv_path, "r", encoding="utf-8") as f:
-        directory_text = "\n\nMaster Venue/Company Directory (CSV):\n" + f.read()
-elif csv_path:
-    print(f"Warning: {csv_path} not found; running without a directory.", file=sys.stderr)
-
-prompt = (
-    f"{instructions}"
-    f"{directory_text}\n\n"
-    f"Current JSON (use as your schema and baseline—update runs, add newly confirmed shows, "
-    f"prune runs that ended before {today.isoformat()}, and update meta.updated to {today.isoformat()}):\n"
-    f"{json.dumps(current_data, separators=(',', ':'), ensure_ascii=False)}"
-)
-
-payload = {
-    "contents": [{"parts": [{"text": prompt}]}],
-    "tools": [{"google_search": {}}],
-    "generationConfig": {
-        "responseMimeType": "application/json",
-        "maxOutputTokens": MAX_OUTPUT_TOKENS,
+DEFAULT_META = {
+    "theater": {
+        "title": "Denver-Area & Front Range Theater Meetup Slate",
+        "region": "Denver metro, Boulder, Fort Collins, and Colorado Springs",
     },
 }
 
-def call_gemini():
+WINDOW_DAYS = 120
+MAX_ATTEMPTS = 3
+RETRYABLE_HTTP = (429, 500, 502, 503, 504)
+PAUSE_BETWEEN_BATCHES = 5
+# A show whose dates moved by no more than this still counts as the same show.
+RESCHEDULE_DAYS = 31
+
+
+class BatchFailed(Exception):
+    """One batch failed after all retries; the other batches can continue."""
+
+
+# ---------- Comparing shows ----------
+
+def words(text, drop_parens=True):
+    text = str(text or "").lower()
+    if drop_parens:
+        text = re.sub(r"\([^)]*\)", " ", text)
+    text = re.sub(r"['\u2018\u2019]", "", text).replace("&", " and ")
+    text = re.sub(r"\btheater\b", "theatre", text)
+    return [w for w in re.findall(r"\w+", text) if w not in ("the", "a", "an", "and", "at", "of", "for")]
+
+
+def same_title(a, b):
+    # Parentheses matter in titles: "Little Women" is not "Little Women (Youth Cast)".
+    wa, wb = words(a, drop_parens=False), words(b, drop_parens=False)
+    if not wa or not wb:
+        return str(a).strip().lower() == str(b).strip().lower()
+    if wa == wb:
+        return True
+    if [w for w in wa if w.isdigit()] != [w for w in wb if w.isdigit()]:
+        return False  # "Part 1" vs "Part 2"
+    for short, full in ((wa, b), (wb, a)):
+        if ":" in str(full) and words(str(full).split(":")[0], drop_parens=False) == short:
+            return True  # "Title" vs "Title: Subtitle"
+    return difflib.SequenceMatcher(None, " ".join(wa), " ".join(wb)).ratio() >= 0.92
+
+
+def same_place(a, b):
+    """True when one name contains the other: 'Dairy Arts Center' / 'Dairy Arts Center - Carsen Theater'."""
+    wa, wb = set(words(a)), set(words(b))
+    return bool(wa and wb) and (wa <= wb or wb <= wa)
+
+
+def days_apart(a, b):
+    """Gap in days between two runs; 0 if they overlap or either has no dates."""
+    def span(show):
+        start, end = show.get("start_date"), show.get("end_date")
+        if not (start or end):
+            return None
+        return date.fromisoformat(start or end), date.fromisoformat(end or start)
+
+    sa, sb = span(a), span(b)
+    if sa is None or sb is None:
+        return 0
+    return max(0, (sb[0] - sa[1]).days, (sa[0] - sb[1]).days)
+
+
+def is_duplicate(a, b):
+    return (
+        same_title(a["title"], b["title"])
+        and same_place(a["venue"], b["venue"])
+        and days_apart(a, b) == 0
+    )
+
+
+def find_previous(show, previous):
+    """Return the earlier record of this show, allowing small date or room changes."""
+    best = None
+    for old in previous:
+        gap = days_apart(show, old)
+        if gap > RESCHEDULE_DAYS or not same_title(show["title"], old["title"]):
+            continue
+        venue_match = same_place(show["venue"], old["venue"])
+        company_match = (
+            same_place(show.get("presenting_company"), old.get("presenting_company"))
+            and show.get("city") == old.get("city")
+        )
+        if venue_match or company_match:
+            rank = (not venue_match, gap)
+            if best is None or rank < best[0]:
+                best = (rank, old)
+    return best[1] if best else None
+
+
+def completeness(show):
+    return (
+        show.get("date_status") == "confirmed",
+        show.get("synopsis_source_tier") == "host_page",
+        sum(1 for v in show.values() if v),
+        len(str(show.get("venue") or "")),
+    )
+
+
+def dedupe(shows):
+    kept = []
+    for show in shows:
+        for i, other in enumerate(kept):
+            if is_duplicate(show, other):
+                if completeness(show) > completeness(other):
+                    kept[i] = show
+                break
+        else:
+            kept.append(show)
+    return kept
+
+
+# ---------- Cleaning ----------
+
+def clean_date(value):
+    try:
+        return date.fromisoformat(value).isoformat()
+    except (TypeError, ValueError):
+        return None
+
+
+def clean_shows(shows):
+    cleaned = []
+    for show in shows or []:
+        if not isinstance(show, dict) or not show.get("title") or not show.get("venue"):
+            continue
+        show = dict(show)
+        show["start_date"] = clean_date(show.get("start_date"))
+        show["end_date"] = clean_date(show.get("end_date"))
+        cleaned.append(show)
+    return cleaned
+
+
+def is_high_school(show):
+    # Checks who is presenting, so "High School Musical" by a regular company is kept.
+    company = str(show.get("presenting_company") or "")
+    title = str(show.get("title") or "")
+    return bool(
+        re.search(r"\bhigh\s*school\b", company, re.I)
+        or re.search(r"\bhigh\s*school\s+(presents|theat|drama)", title, re.I)
+    )
+
+
+def has_ended(show, today):
+    return bool(show.get("end_date")) and show["end_date"] < today.isoformat()
+
+
+# ---------- Batches ----------
+
+def read_directory(csv_path):
+    with open(csv_path, "r", encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        rows = [r for r in reader if (r.get("Name") or "").strip()]
+        return reader.fieldnames, rows
+
+
+def rows_to_csv(fields, rows):
+    def cell(value):
+        value = str(value or "")
+        return '"' + value.replace('"', '""') + '"' if re.search(r'[",\r\n]', value) else value
+
+    lines = [",".join(fields)]
+    lines += [",".join(cell(r.get(k)) for k in fields) for r in rows]
+    return "\n".join(lines)
+
+
+def find_owner(show, names):
+    """Return the directory name this show belongs to, or None."""
+    if show.get("directory_name") in names:
+        return show["directory_name"]
+    targets = [set(words(show.get("presenting_company"))), set(words(show.get("venue")))]
+    matches = [n for n in names if words(n) and any(set(words(n)) <= t for t in targets)]
+    return max(matches, key=lambda n: len(words(n)), default=None)
+
+
+def make_batches(rows, baseline, size):
+    """Split rows into batches and give each batch only its own existing shows."""
+    chunks = [rows[i:i + size] for i in range(0, len(rows), size)] or [[]]
+    batches = [{"rows": chunk, "baseline": []} for chunk in chunks]
+    batch_of = {r["Name"]: i for i, chunk in enumerate(chunks) for r in chunk}
+    unowned = 0
+    for show in baseline:
+        owner = find_owner(show, batch_of)
+        if owner is None:
+            index = unowned % len(batches)
+            unowned += 1
+        else:
+            index = batch_of[owner]
+        batches[index]["baseline"].append(show)
+    return batches
+
+
+def build_prompt(instructions, fields, batch):
+    parts = [instructions]
+    if batch["rows"]:
+        parts.append("Directory Batch (CSV):\n" + rows_to_csv(fields, batch["rows"]))
+    # date_added is managed by this script, so the model never sees it.
+    existing = [{k: v for k, v in s.items() if k != "date_added"} for s in batch["baseline"]]
+    parts.append(
+        "Existing Shows (JSON):\n"
+        + json.dumps(existing, separators=(",", ":"), ensure_ascii=False)
+    )
+    return "\n\n".join(parts)
+
+
+# ---------- Gemini ----------
+
+def call_gemini(prompt):
+    model = os.environ.get("GEMINI_MODEL", "gemini-helium").strip().strip("[]\"'")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "tools": [{"google_search": {}}],
+        "generationConfig": {
+            "responseMimeType": "application/json",
+            "maxOutputTokens": int(os.environ.get("GEMINI_MAX_OUTPUT_TOKENS", "65536")),
+        },
+    }
     req = urllib.request.Request(
         url,
         data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json", "x-goog-api-key": API_KEY},
+        headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": os.environ["GEMINI_API_KEY"].strip(),
+        },
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=300) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
 
 def extract_json(body):
     candidates = body.get("candidates") or []
@@ -101,70 +275,188 @@ def extract_json(body):
         print(f"Warning: finishReason={finish}", file=sys.stderr)
     cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
     try:
-        return json.loads(cleaned)
+        parsed = json.loads(cleaned)
     except json.JSONDecodeError as e:
-        tail = cleaned[-300:]
         raise ValueError(
             f"Could not parse JSON (finishReason={finish}, chars={len(cleaned)}): {e}\n"
-            f"...{tail}"
+            f"...{cleaned[-300:]}"
         ) from e
+    if not isinstance(parsed, dict) or not isinstance(parsed.get("shows"), list):
+        raise ValueError("Unexpected JSON structure: 'shows' missing or not a list.")
+    return parsed
 
-parsed = None
-last_err = None
-for attempt in range(1, MAX_ATTEMPTS + 1):
-    try:
-        body = call_gemini()
-        parsed = extract_json(body)
-        break
-    except urllib.error.HTTPError as e:
-        err_body = e.read().decode("utf-8", errors="replace")
-        print(f"HTTP {e.code} error body:\n{err_body}", file=sys.stderr)
-        last_err = e
-        if e.code not in (429, 500, 502, 503, 504):
-            raise
-    except (urllib.error.URLError, TimeoutError, ValueError) as e:
-        print(f"Attempt {attempt} failed: {e}", file=sys.stderr)
-        last_err = e
-    if attempt < MAX_ATTEMPTS:
-        time.sleep(15 * attempt)
 
-if parsed is None:
-    raise RuntimeError(f"All {MAX_ATTEMPTS} attempts failed; {path} left unchanged.") from last_err
+def run_batch(prompt):
+    last_err = None
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            return extract_json(call_gemini(prompt))
+        except urllib.error.HTTPError as e:
+            print(f"HTTP {e.code}: {e.read().decode('utf-8', errors='replace')}", file=sys.stderr)
+            if e.code not in RETRYABLE_HTTP:
+                raise  # bad key, bad model name, etc.: every batch would fail the same way
+            last_err = e
+        except (OSError, ValueError) as e:  # network errors, timeouts, bad JSON
+            print(f"Attempt {attempt} failed: {e}", file=sys.stderr)
+            last_err = e
+        if attempt < MAX_ATTEMPTS:
+            time.sleep(15 * attempt)
+    raise BatchFailed(str(last_err))
 
-if not isinstance(parsed, dict) or "meta" not in parsed:
-    raise ValueError("Refusing to overwrite: unexpected JSON structure (missing meta).")
 
-new_shows = parsed.get("shows")
-if not isinstance(new_shows, list):
-    raise ValueError("Refusing to overwrite: 'shows' missing or not a list.")
+# ---------- Merging ----------
 
-# Drop shows that already ended before today (rule enforced in code, not only in the prompt)
-def ended_before_today(show):
-    end = show.get("end_date") if isinstance(show, dict) else None
-    return bool(end) and end < today.isoformat()
+def unique_by_name(items):
+    seen = {}
+    for item in items:
+        if isinstance(item, dict) and item.get("name"):
+            seen.setdefault(" ".join(words(item["name"])) or item["name"], item)
+    return list(seen.values())
 
-before = len(new_shows)
-parsed["shows"] = [s for s in new_shows if not ended_before_today(s)]
-pruned = before - len(parsed["shows"])
 
-old_count = len(current_data.get("shows", []) or [])
-new_count = len(parsed["shows"])
-if old_count >= 10 and new_count < old_count * MIN_KEEP_RATIO:
-    raise ValueError(
-        f"Refusing to overwrite: shows dropped from {old_count} to {new_count} "
-        f"(below {MIN_KEEP_RATIO:.0%} threshold)."
+def stamp_dates(shows, previous, today):
+    """Keep date_added for shows seen before; stamp today on new ones. Returns the new count."""
+    added = 0
+    for show in shows:
+        old = find_previous(show, previous)
+        show["date_added"] = clean_date((old or {}).get("date_added")) or today.isoformat()
+        added += old is None
+    return added
+
+
+def dropped_records(previous, shows, today):
+    """Remember shows that vanished this run, so they keep their date if they come back."""
+    fields = ("title", "presenting_company", "venue", "city", "start_date", "end_date", "date_added")
+    cutoff = (today - timedelta(days=365)).isoformat()
+    records = []
+    for old in previous:
+        if not old.get("date_added") or has_ended(old, today) or old["date_added"] < cutoff:
+            continue
+        if find_previous(old, shows) is None:
+            records.append({k: old.get(k) for k in fields})
+    return records
+
+
+def pretty(day):
+    return f"{day:%b} {day.day}, {day.year}"
+
+
+def main():
+    category = os.environ["CATEGORY"]
+    fresh = os.environ.get("FRESH", "").lower() == "true"
+    test_batch = os.environ.get("TEST_BATCH", "").strip()
+    batch_size = int(os.environ.get("BATCH_SIZE", "20"))
+    min_keep_ratio = float(os.environ.get("MIN_SHOWS_KEEP_RATIO", "0.4"))
+    path = TARGETS[category]
+    prompt_path = f".github/prompts/{category}.txt"
+    if not os.path.exists(prompt_path):
+        print(f"Skipping {category} ({prompt_path} does not exist yet).")
+        return
+
+    current = {}
+    if os.path.exists(path) and not fresh:
+        with open(path, "r", encoding="utf-8") as f:
+            current = json.load(f)
+
+    today = date.today()
+    end_date = today + timedelta(days=WINDOW_DAYS)
+    with open(prompt_path, "r", encoding="utf-8") as f:
+        instructions = (
+            f.read()
+            .replace("{{START_DATE}}", today.isoformat())
+            .replace("{{END_DATE}}", end_date.isoformat())
+        )
+
+    fields, rows = [], []
+    csv_path = DIRECTORIES.get(category)
+    if csv_path:
+        fields, rows = read_directory(csv_path)
+
+    old_shows = clean_shows(current.get("shows"))
+    baseline = [s for s in old_shows if not has_ended(s, today) and not is_high_school(s)]
+    previous = old_shows + clean_shows(current.get("dropped_shows"))
+    batches = make_batches(rows, baseline, batch_size)
+
+    if test_batch:
+        number = int(test_batch)
+        if not 1 <= number <= len(batches):
+            raise ValueError(f"TEST_BATCH must be between 1 and {len(batches)}.")
+        result = run_batch(build_prompt(instructions, fields, batches[number - 1]))
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        print(f"Test of batch {number}/{len(batches)}: {len(result['shows'])} shows. Nothing was saved.")
+        return
+
+    found, watchlist, suggestions, failed = [], [], [], []
+    for number, batch in enumerate(batches, 1):
+        if number > 1:
+            time.sleep(PAUSE_BETWEEN_BATCHES)
+        try:
+            result = run_batch(build_prompt(instructions, fields, batch))
+        except BatchFailed as e:
+            failed.append(number)
+            names = {r["Name"] for r in batch["rows"]}
+            found += batch["baseline"]
+            watchlist += [
+                w for w in current.get("watchlist") or []
+                if isinstance(w, dict) and w.get("name") in names
+            ]
+            print(
+                f"::warning::Batch {number}/{len(batches)} failed; "
+                f"kept its {len(batch['baseline'])} existing shows. {str(e).splitlines()[0]}"
+            )
+            continue
+        shows = clean_shows(result["shows"])
+        found += shows
+        watchlist += result.get("watchlist") or []
+        suggestions += result.get("suggested_additions") or []
+        print(f"Batch {number}/{len(batches)}: {len(batch['rows'])} directory rows, {len(shows)} shows", flush=True)
+
+    if len(failed) * 2 > len(batches):
+        raise RuntimeError(f"{len(failed)} of {len(batches)} batches failed; {path} left unchanged.")
+
+    eligible = [s for s in found if not has_ended(s, today) and not is_high_school(s)]
+    shows = dedupe(eligible)
+    if not shows:
+        raise ValueError(f"No shows found; {path} left unchanged.")
+    if len(baseline) >= 10 and len(shows) < len(baseline) * min_keep_ratio:
+        raise ValueError(
+            f"Refusing to overwrite: shows dropped from {len(baseline)} to {len(shows)} "
+            f"(below {min_keep_ratio:.0%} threshold)."
+        )
+
+    added = stamp_dates(shows, previous, today)
+    shows.sort(key=lambda s: (s["start_date"] or "9999", s["title"]))
+    shows.sort(key=lambda s: s["date_added"], reverse=True)
+
+    known = {" ".join(words(r["Name"])) for r in rows}
+    suggestions = [
+        s for s in unique_by_name((current.get("suggested_additions") or []) + suggestions)
+        if " ".join(words(s["name"])) not in known
+    ]
+    output = {
+        "meta": {
+            **DEFAULT_META.get(category, {}),
+            **(current.get("meta") or {}),
+            "window": f"{pretty(today)} \u2013 {pretty(end_date)}",
+            "updated": today.isoformat(),
+        },
+        "shows": shows,
+        "watchlist": unique_by_name(watchlist),
+        "suggested_additions": suggestions,
+        "dropped_shows": dropped_records(previous, shows, today),
+    }
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(output, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+    print(
+        f"Updated {path}: {len(old_shows)} -> {len(shows)} shows ({added} new, "
+        f"{len(eligible) - len(shows)} duplicates merged, "
+        f"{len(found) - len(eligible)} ended or high school removed), "
+        f"{len(output['watchlist'])} watchlist, {len(suggestions)} suggested additions, "
+        f"{len(failed)} failed batches."
     )
 
-if isinstance(parsed.get("meta"), dict):
-    parsed["meta"]["updated"] = today.isoformat()
 
-with open(path, "w", encoding="utf-8") as f:
-    json.dump(parsed, f, indent=2, ensure_ascii=False)
-    f.write("\n")
-
-print(
-    f"Updated {path}: {old_count} -> {new_count} shows "
-    f"(pruned {pruned} ended), "
-    f"{len(parsed.get('watchlist', []) or [])} watchlist, "
-    f"{len(parsed.get('suggested_additions', []) or [])} suggested additions."
-)
+if __name__ == "__main__":
+    main()

@@ -1,4 +1,3 @@
-
 name: Refresh Front Range Slates
 
 on:
@@ -16,6 +15,14 @@ on:
           - dance
           - museums
           - annual
+      fresh:
+        description: "Start fresh: ignore the existing JSON and mark every show as added today"
+        type: boolean
+        default: false
+      test_batch:
+        description: "Test only: run this one batch number, print the result, save nothing"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -23,6 +30,9 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      CATEGORY: ${{ inputs.category || 'theater' }}
     steps:
       - uses: actions/checkout@v5
 
@@ -33,7 +43,8 @@ jobs:
       - name: Refresh slate JSON via Gemini API
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          CATEGORY: ${{ inputs.category || 'theater' }}
+          FRESH: ${{ inputs.fresh }}
+          TEST_BATCH: ${{ inputs.test_batch }}
         run: python .github/scripts/refresh_slate.py
 
       - name: Commit updated JSON if changed
