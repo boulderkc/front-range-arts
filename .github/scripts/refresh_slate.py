@@ -219,6 +219,56 @@ def has_ended(show, today):
     return bool(show.get("end_date")) and show["end_date"] < today.isoformat()
 
 
+# ---------- Theaters removed from the CSV ----------
+
+def is_renamed(old, names):
+    """True when a missing name was only reworded, e.g. 'One Night Stand' -> 'One Night Stand Theater'."""
+    return any(
+        same_place(old, name) and len(set(words(old)) ^ set(words(name))) <= 2
+        for name in names
+    )
+
+
+def find_removed(saved, names):
+    """Return every theater that was once in the CSV, has been taken out, and not been put back."""
+    last_run = saved.get("directory_names") or []
+    gone = [n for n in last_run if n not in names and not is_renamed(n, names)]
+    if last_run and len(gone) * 2 > len(last_run):
+        raise ValueError(
+            f"Refusing to run: {len(gone)} of {len(last_run)} theaters are missing from the CSV. "
+            "Check that the whole file was uploaded."
+        )
+    earlier = [
+        n for n in saved.get("removed_theaters") or []
+        if n not in names and not is_renamed(n, names)
+    ]
+    return sorted(set(earlier + gone))
+
+
+GENERIC_WORDS = {"university", "college", "theatre", "center", "arts", "performing", "company"}
+
+
+def names_match(theater, text):
+    """True when one name contains the other as a phrase ('Dazzle' / 'Dazzle Denver')."""
+    a, b = words(theater), words(text)
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    if set(a) <= GENERIC_WORDS:
+        return False  # "University Theatre" appears inside many unrelated names
+    pa, pb = f" {' '.join(a)} ", f" {' '.join(b)} "
+    return pa in pb or (len(b) >= 3 and pb in pa)
+
+
+def is_from_removed(show, removed):
+    """True when a removed theater is the venue or the presenting company."""
+    return any(
+        names_match(name, show.get("venue")) or names_match(name, show.get("presenting_company"))
+        for name in removed
+    )
+
+
 # ---------- Batches ----------
 
 def read_directory(csv_path):
@@ -264,8 +314,14 @@ def make_batches(rows, baseline, size):
     return batches
 
 
-def build_prompt(instructions, fields, batch):
+def build_prompt(instructions, fields, batch, removed=()):
     parts = [instructions]
+    if removed:
+        parts.append(
+            "Removed Theaters: the site owner no longer wants these. Do not return any show "
+            "staged at or presented by them, and do not suggest them:\n"
+            + "\n".join(f"- {name}" for name in removed)
+        )
     if batch["rows"]:
         parts.append("Directory Batch (CSV):\n" + rows_to_csv(fields, batch["rows"]))
     # date_added is managed by this script, so the model never sees it.
@@ -393,10 +449,11 @@ def main():
         print(f"Skipping {category} ({prompt_path} does not exist yet).")
         return
 
-    current = {}
-    if os.path.exists(path) and not fresh:
+    saved = {}
+    if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
-            current = json.load(f)
+            saved = json.load(f)
+    current = {} if fresh else saved
 
     today = date.today()
     end_date = today + timedelta(days=WINDOW_DAYS)
@@ -412,8 +469,17 @@ def main():
     if csv_path:
         fields, rows = read_directory(csv_path)
 
+    names = [r["Name"] for r in rows]
+    removed = find_removed(saved, names) if rows else []
+
     old_shows = clean_shows(current.get("shows"))
     baseline = [s for s in old_shows if not has_ended(s, today) and not is_excluded(s, category)]
+    unwanted = [
+        s for s in baseline if s.get("directory_name") in removed or is_from_removed(s, removed)
+    ]
+    baseline = [s for s in baseline if s not in unwanted]
+    for show in unwanted:
+        print(f"Theater removed from CSV, dropping: {show['title']} ({show['venue']})")
     previous = old_shows + clean_shows(current.get("dropped_shows"))
     batches = make_batches(rows, baseline, batch_size)
 
@@ -421,7 +487,7 @@ def main():
         number = int(test_batch)
         if not 1 <= number <= len(batches):
             raise ValueError(f"TEST_BATCH must be between 1 and {len(batches)}.")
-        result = run_batch(build_prompt(instructions, fields, batches[number - 1]))
+        result = run_batch(build_prompt(instructions, fields, batches[number - 1], removed))
         print(json.dumps(result, indent=2, ensure_ascii=False))
         print(f"Test of batch {number}/{len(batches)}: {len(result['shows'])} shows. Nothing was saved.")
         return
@@ -431,14 +497,14 @@ def main():
         if number > 1:
             time.sleep(PAUSE_BETWEEN_BATCHES)
         try:
-            result = run_batch(build_prompt(instructions, fields, batch))
+            result = run_batch(build_prompt(instructions, fields, batch, removed))
         except BatchFailed as e:
             failed.append(number)
-            names = {r["Name"] for r in batch["rows"]}
+            batch_names = {r["Name"] for r in batch["rows"]}
             found += batch["baseline"]
             watchlist += [
                 w for w in current.get("watchlist") or []
-                if isinstance(w, dict) and w.get("name") in names
+                if isinstance(w, dict) and w.get("name") in batch_names
             ]
             print(
                 f"::warning::Batch {number}/{len(batches)} failed; "
@@ -454,7 +520,10 @@ def main():
     if len(failed) * 2 > len(batches):
         raise RuntimeError(f"{len(failed)} of {len(batches)} batches failed; {path} left unchanged.")
 
-    eligible = [s for s in found if not has_ended(s, today) and not is_excluded(s, category)]
+    eligible = [
+        s for s in found
+        if not has_ended(s, today) and not is_excluded(s, category) and not is_from_removed(s, removed)
+    ]
     shows = dedupe(eligible)
     if not shows:
         raise ValueError(f"No shows found; {path} left unchanged.")
@@ -475,6 +544,7 @@ def main():
     suggestions = [
         s for s in unique_by_name((current.get("suggested_additions") or []) + suggestions)
         if not any(same_place(s["name"], r["Name"]) for r in rows)
+        and not any(names_match(name, s["name"]) for name in removed)
     ]
     output = {
         "meta": {
@@ -487,6 +557,9 @@ def main():
         "watchlist": unique_by_name(watchlist),
         "suggested_additions": suggestions,
         "dropped_shows": dropped_records(previous, shows, today),
+        # These two let the next run notice theaters taken out of the CSV.
+        "directory_names": names,
+        "removed_theaters": removed,
     }
     with open(path, "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
@@ -495,7 +568,7 @@ def main():
     print(
         f"Updated {path}: {len(old_shows)} -> {len(shows)} shows ({added} new, "
         f"{len(eligible) - len(shows)} duplicates merged, "
-        f"{len(found) - len(eligible)} ended, youth, kids, or dance removed), "
+        f"{len(found) - len(eligible)} ended or excluded shows removed), "
         f"{len(output['watchlist'])} watchlist, {len(suggestions)} suggested additions, "
         f"{len(failed)} failed batches."
     )
