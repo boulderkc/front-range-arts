@@ -1,7 +1,7 @@
 """Refresh a slate JSON file with Gemini, one small batch of directory rows at a time.
 
 Gemini does the research. This script does the bookkeeping: splitting the CSV,
-retrying, merging, removing duplicates, excluding youth shows, and
+retrying, merging, removing duplicates, excluding youth and dance shows, and
 stamping date_added.
 """
 from datetime import date, timedelta
@@ -178,6 +178,18 @@ def is_youth_show(show):
         or re.search(r"(?<!for )\byouth\b", company, re.I)
         or re.search(r"\byouth (cast|production|edition)\b|\b(teen|school) edition\b", title, re.I)
     )
+
+
+def is_dance_show(show):
+    """True for ballet and other dance-led shows, which belong on the dance page."""
+    if show.get("dance_show") is True:
+        return True
+    names = f"{show.get('presenting_company') or ''} {show.get('title') or ''}"
+    return show.get("genre") == "Dance/Other" and bool(re.search(r"\bballet\b", names, re.I))
+
+
+def is_excluded(show, category):
+    return category == "theater" and (is_youth_show(show) or is_dance_show(show))
 
 
 def has_ended(show, today):
@@ -378,7 +390,7 @@ def main():
         fields, rows = read_directory(csv_path)
 
     old_shows = clean_shows(current.get("shows"))
-    baseline = [s for s in old_shows if not has_ended(s, today) and not is_youth_show(s)]
+    baseline = [s for s in old_shows if not has_ended(s, today) and not is_excluded(s, category)]
     previous = old_shows + clean_shows(current.get("dropped_shows"))
     batches = make_batches(rows, baseline, batch_size)
 
@@ -419,7 +431,7 @@ def main():
     if len(failed) * 2 > len(batches):
         raise RuntimeError(f"{len(failed)} of {len(batches)} batches failed; {path} left unchanged.")
 
-    eligible = [s for s in found if not has_ended(s, today) and not is_youth_show(s)]
+    eligible = [s for s in found if not has_ended(s, today) and not is_excluded(s, category)]
     shows = dedupe(eligible)
     if not shows:
         raise ValueError(f"No shows found; {path} left unchanged.")
@@ -430,7 +442,8 @@ def main():
         )
 
     for show in shows:
-        show.pop("youth_cast", None)  # only needed for filtering
+        show.pop("youth_cast", None)  # these two are only needed for filtering
+        show.pop("dance_show", None)
     added = stamp_dates(shows, previous, today)
     shows.sort(key=lambda s: (s["start_date"] or "9999", s["title"]))
     shows.sort(key=lambda s: s["date_added"], reverse=True)
@@ -458,7 +471,7 @@ def main():
     print(
         f"Updated {path}: {len(old_shows)} -> {len(shows)} shows ({added} new, "
         f"{len(eligible) - len(shows)} duplicates merged, "
-        f"{len(found) - len(eligible)} ended or youth removed), "
+        f"{len(found) - len(eligible)} ended, youth, or dance removed), "
         f"{len(output['watchlist'])} watchlist, {len(suggestions)} suggested additions, "
         f"{len(failed)} failed batches."
     )

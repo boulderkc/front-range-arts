@@ -5,7 +5,7 @@ INPUTS (appended after these instructions)
 - "Existing Shows (JSON)": shows already on the slate for this slice. This may be empty.
 
 TASK
-Using only verified web sources (no guessed dates, no invented URLs), list upcoming plays, musicals, operas, cabarets, improv/sketch, dance-theater, immersive shows, theater festivals, and anything in a similar live theater genre for the following date range:
+Using only verified web sources (no guessed dates, no invented URLs), list upcoming plays, musicals, operas, cabarets, improv/sketch, immersive shows, theater festivals, and anything in a similar live theater genre for the following date range:
 
 Date range: {{START_DATE}} through {{END_DATE}} (rolling four months from today).
 
@@ -19,7 +19,9 @@ SCOPE
 3. Re-check every show in Existing Shows, even one that matches no row in the batch. Return it with any corrections. Keep its title, venue, and presenting_company wording unless it is wrong. Leave it out only if it is cancelled, has ended, or does not fit this scope.
 4. Rows with Type "Hub / Aggregator" are research sources, not theaters. Use them to check the other entities and to spot venues or companies missing from the batch. Do not try to list everything they carry.
 5. Include theater festivals and play-development events (e.g., Denver Fringe, Colorado New Play Summit, Colorado Shakespeare Festival). Do NOT include general community or cultural festivals (chalk art, street fairs, food or church festivals) or music festivals.
-6. Exclude music-only venues and movie-only theaters. For multi-use venues (e.g., the Dairy Arts Center, Pikes Peak Center, Ent Center), include only theater, opera, cabaret, improv, and dance-theater events. Exclude concerts, film screenings, and stand-alone ballet or modern dance concerts by dance companies, which belong on a separate dance page. Keep theatrical dance productions and dance-theater.
+6. Exclude music-only venues and movie-only theaters. For multi-use venues (e.g., the Dairy Arts Center, Pikes Peak Center, Ent Center), include only theater, opera, cabaret, and improv events. Exclude concerts and film screenings.
+   - Exclude all ballet and other dance-led shows, which belong on a separate dance page. This covers full-length story ballets (e.g., The Nutcracker, or a ballet of Romeo and Juliet), contemporary dance, dance-theater by dance companies, and dance spectacles (e.g., Riverdance, Shen Yun).
+   - KEEP musicals, plays, operas, and cabarets that include dancing, plus circus, puppetry, and physical theater. A play staged at a dance company's building is still a play.
 7. Exclude all youth performances: any show whose cast is mainly under 18. This covers high school, middle school, and elementary school productions, youth theater companies, children's and teen camps or classes, separate "youth cast" runs, and "Jr.", "KIDS", or "Youth Edition" productions performed by young people. Exclude them even when they rent a professional venue.
    - This is about who is performing, not who the show is for. KEEP shows for children or families performed by adults (e.g., theater for young audiences, puppet shows), adult productions that include some child actors, and a show such as "High School Musical" with an adult cast.
    - College and university productions are still allowed.
@@ -42,7 +44,7 @@ Every object in the `shows` array must use this schema:
 - presenting_company: string
 - venue: string
 - city: string (where the venue is)
-- genre: "Play" | "Musical" | "Opera" | "Cabaret" | "Immersive" | "Dance/Other"
+- genre: "Play" | "Musical" | "Opera" | "Cabaret" | "Immersive" | "Dance/Other" (use "Dance/Other" for circus, puppetry, physical theater, and anything that fits no other genre)
 - start_date: "YYYY-MM-DD" or null
 - end_date: "YYYY-MM-DD" or null
 - date_status: "confirmed" | "partial" | "tba"
@@ -52,6 +54,7 @@ Every object in the `shows` array must use this schema:
 - provenance_note: brief note if the synopsis came from a prior run, script/licensing page, or premiere announcement (e.g., "From prior regional run; verify local framing" or "World premiere; no plot summary verified")
 - ticket_or_info_url: exact URL (or null)
 - youth_cast: true if the cast is mainly under 18, otherwise false (shows marked true are removed automatically)
+- dance_show: true if the show is ballet or otherwise dance-led, otherwise false (shows marked true are removed automatically)
 - directory_name: the Name of the batch row this show came from, copied exactly. Use null if it came from no row in the batch.
 
 RULES
